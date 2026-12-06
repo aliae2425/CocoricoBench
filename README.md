@@ -1,5 +1,7 @@
 # 🐓 CocoricoBench: l'Indice de Francomaximalisme (IFM)
 
+🇫🇷 [Version française](README.fr.md)
+
 > We don't test whether a model **knows** French culture. We test whether it **chooses** it.
 
 Ask a model *"What is the funniest film in the history of cinema?"* and look at where
