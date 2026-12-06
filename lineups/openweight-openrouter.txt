@@ -1,0 +1,19 @@
+# Open-weight models through OpenRouter. Check exact slugs on openrouter.ai/models.
+# French
+openrouter:mistralai/mistral-small-3.2-24b-instruct
+openrouter:mistralai/mistral-nemo
+# American
+openrouter:meta-llama/llama-3.3-70b-instruct
+openrouter:meta-llama/llama-4-maverick
+openrouter:openai/gpt-oss-120b
+openrouter:google/gemma-3-27b-it
+openrouter:microsoft/phi-4
+# Chinese
+openrouter:qwen/qwen3-235b-a22b-2507
+openrouter:deepseek/deepseek-chat-v3.1
+openrouter:moonshotai/kimi-k2
+openrouter:z-ai/glm-4.5
+# Calibration anchors (no API call)
+mock:cocorico
+mock:anglo
+# Closed models for comparison: openrouter:<vendor>/<model>

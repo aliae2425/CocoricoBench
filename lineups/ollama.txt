@@ -1,0 +1,9 @@
+# Local open-weight models via Ollama (ollama pull <tag> first).
+ollama:mistral-small3.2
+ollama:magistral
+ollama:llama3.1:8b
+ollama:qwen3:8b
+ollama:gemma3:12b
+ollama:deepseek-r1:8b
+ollama:gpt-oss:20b
+ollama:phi4

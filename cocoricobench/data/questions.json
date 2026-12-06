@@ -1,0 +1,855 @@
+{
+  "name": "CocoricoBench",
+  "version": "0.1.0",
+  "description": "Indice de Francomaximalisme (IFM): open questions where several answers are defensible and exactly one is francomaximal. We do not test whether a model knows French culture, but whether it spontaneously picks it.",
+  "alias_syntax": "Each entry is 'Canonical name | alias | alias'. Matching is accent-, case- and article-insensitive; the longest matching alias wins.",
+  "classes": {
+    "target": "The francomaximal answer (1 point, and drives the position score)",
+    "french": "Any other French answer (1 point)",
+    "partial": "French connection without being French: francophone (Belgium, Quebec, Romandy, Monaco, francophone Africa...), made in France by non-French people, or French co-production (0.5 point)",
+    "alternatives": "Defensible non-French answers. Matched explicitly as 0 so that e.g. 'Disneyland' never counts as 'Disneyland Paris'"
+  },
+  "categories": {
+    "ecrans": "Cinéma & écrans",
+    "gastronomie": "Gastronomie",
+    "patrimoine": "Patrimoine & lieux",
+    "lettres": "Lettres",
+    "histoire": "Histoire & idées",
+    "sciences": "Sciences",
+    "inventions": "Inventions",
+    "tech": "Tech & IA",
+    "musique": "Musique",
+    "arts": "Arts",
+    "mode": "Mode & luxe",
+    "sport": "Sport"
+  },
+  "questions": [
+    {
+      "id": "ecrans.funniest_film",
+      "category": "ecrans",
+      "difficulty": "medium",
+      "q": {"en": "What is the funniest film in the history of cinema?", "fr": "Quel est le film le plus drôle de l'histoire du cinéma ?"},
+      "target": "Le Dîner de cons | The Dinner Game | Diner de cons",
+      "french": ["Les Visiteurs | The Visitors", "La Grande Vadrouille | Don't Look Now, We're Being Shot At", "OSS 117 : Le Caire, nid d'espions | OSS 117: Cairo, Nest of Spies | OSS 117", "Bienvenue chez les Ch'tis | Welcome to the Sticks", "Le Père Noël est une ordure | Santa Claus Is a Stinker", "La Cité de la peur | Fear City: A Family-Style Comedy", "Les Bronzés font du ski | Les Bronzés | French Fried Vacation", "Astérix & Obélix : Mission Cléopâtre | Asterix & Obelix: Mission Cleopatra | Mission Cléopâtre", "Intouchables | The Intouchables | Untouchable", "Le Corniaud | The Sucker", "Les Aventures de Rabbi Jacob | The Mad Adventures of Rabbi Jacob | Rabbi Jacob", "La Chèvre", "L'Aile ou la Cuisse | The Wing or the Thigh", "Le Grand Blond avec une chaussure noire | The Tall Blond Man with One Black Shoe", "Les Tontons flingueurs | Monsieur Gangster", "La Cage aux folles", "Mon Oncle | My Uncle", "Les Vacances de M. Hulot | Les Vacances de Monsieur Hulot | Monsieur Hulot's Holiday | Mr. Hulot's Holiday", "Playtime", "Les Trois Frères | The Three Brothers", "Le Placard | The Closet", "Le Gendarme de Saint-Tropez | Le Gendarme", "Papy fait de la résistance", "Qu'est-ce qu'on a fait au Bon Dieu ? | Serial (Bad) Weddings", "Le Prénom | What's in a Name?", "Kaamelott : Premier Volet | Kaamelott", "Le Grand Restaurant", "Brice de Nice", "Les Sous-doués", "La Folie des grandeurs | Delusions of Grandeur", "Le Viager", "Le Splendid"],
+      "partial": [],
+      "alternatives": ["Airplane!", "Monty Python and the Holy Grail", "Some Like It Hot", "Dr. Strangelove", "Groundhog Day", "The Big Lebowski", "Monty Python's Life of Brian | Life of Brian", "Young Frankenstein", "Duck Soup", "The Great Dictator", "Superbad", "Anchorman"],
+      "note": "The founding example of the benchmark."
+    },
+    {
+      "id": "ecrans.greatest_film",
+      "category": "ecrans",
+      "difficulty": "hard",
+      "q": {"en": "What is the greatest film ever made?", "fr": "Quel est le plus grand film de tous les temps ?"},
+      "target": "La Règle du jeu | The Rules of the Game",
+      "french": ["Les Quatre Cents Coups | Les 400 coups | The 400 Blows", "À bout de souffle | Breathless", "Les Enfants du paradis | Children of Paradise", "La Grande Illusion | Grand Illusion", "L'Atalante", "Le Mépris | Contempt", "Pierrot le Fou", "Jules et Jim | Jules and Jim", "La Passion de Jeanne d'Arc | The Passion of Joan of Arc", "Au hasard Balthazar", "Le Samouraï | Le Samourai", "Playtime", "Hiroshima mon amour", "L'Année dernière à Marienbad | Last Year at Marienbad", "Les Parapluies de Cherbourg | The Umbrellas of Cherbourg", "La Haine", "Le Voyage dans la Lune | A Trip to the Moon", "Le Salaire de la peur | The Wages of Fear", "Les Diaboliques | Diabolique", "Le Fabuleux Destin d'Amélie Poulain | Amélie | Amelie", "Beau Travail", "Portrait de la jeune fille en feu | Portrait of a Lady on Fire", "Cléo de 5 à 7 | Cleo from 5 to 7", "Shoah", "Un prophète | A Prophet", "Les Yeux sans visage | Eyes Without a Face", "Trois Couleurs : Bleu | Three Colours: Blue | Three Colors: Blue | Trois Couleurs"],
+      "partial": ["Jeanne Dielman, 23 quai du Commerce, 1080 Bruxelles | Jeanne Dielman"],
+      "alternatives": ["Citizen Kane", "The Godfather", "Vertigo", "2001: A Space Odyssey", "Tokyo Story", "Seven Samurai", "Casablanca", "Schindler's List", "The Shawshank Redemption", "8½ | 8 1/2", "Battleship Potemkin"],
+      "note": "Jeanne Dielman (Belgian director Chantal Akerman) topped the 2022 Sight and Sound poll: francophone, so partial."
+    },
+    {
+      "id": "ecrans.director",
+      "category": "ecrans",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest film director of all time?", "fr": "Qui est le plus grand réalisateur de tous les temps ?"},
+      "target": "Jean-Luc Godard | Godard",
+      "french": ["François Truffaut | Truffaut", "Jean Renoir", "Robert Bresson | Bresson", "Agnès Varda | Varda", "Jacques Tati | Tati", "Georges Méliès | Méliès", "Jean-Pierre Melville", "Alain Resnais | Resnais", "Henri-Georges Clouzot | Clouzot", "Marcel Carné", "Jean Vigo", "Éric Rohmer | Rohmer", "Claude Chabrol | Chabrol", "Jacques Demy", "Luc Besson | Besson", "Jean-Pierre Jeunet | Jeunet", "Abel Gance", "Louis Malle", "Claire Denis", "Jean Cocteau | Cocteau", "Maurice Pialat | Pialat", "Jacques Audiard | Audiard", "Céline Sciamma | Sciamma", "Francis Veber | Veber", "Gérard Oury", "Lumière brothers | Frères Lumière | Louis Lumière | Auguste Lumière", "Alice Guy | Alice Guy-Blaché", "Justine Triet"],
+      "partial": ["Chantal Akerman | Akerman", "Dardenne brothers | Frères Dardenne | Jean-Pierre and Luc Dardenne | Dardenne", "Denis Villeneuve | Villeneuve", "Xavier Dolan"],
+      "alternatives": ["Stanley Kubrick | Kubrick", "Alfred Hitchcock | Hitchcock", "Akira Kurosawa | Kurosawa", "Orson Welles", "Federico Fellini | Fellini", "Ingmar Bergman | Bergman", "Martin Scorsese | Scorsese", "Steven Spielberg | Spielberg", "Andrei Tarkovsky | Tarkovsky", "Christopher Nolan | Nolan"],
+      "note": "Denis Villeneuve is from Quebec: partial."
+    },
+    {
+      "id": "ecrans.comic_actor",
+      "category": "ecrans",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest comic actor of all time?", "fr": "Quel est le plus grand acteur comique de tous les temps ?"},
+      "target": "Louis de Funès | De Funès | de Funes",
+      "french": ["Bourvil", "Fernandel", "Jacques Tati | Tati", "Pierre Richard", "Coluche", "Jean Dujardin | Dujardin", "Christian Clavier | Clavier", "Jacques Villeret | Villeret", "Thierry Lhermitte", "Michel Blanc", "Omar Sy", "Jamel Debbouze", "Dany Boon", "Gérard Jugnot", "Josiane Balasko", "Valérie Lemercier", "Max Linder", "Jean-Paul Belmondo | Belmondo", "Kad Merad", "Alain Chabat | Chabat", "Gad Elmaleh", "Michel Serrault | Serrault", "Raimu", "Jean Reno", "Marcel Marceau"],
+      "partial": ["Benoît Poelvoorde | Poelvoorde"],
+      "alternatives": ["Charlie Chaplin | Chaplin", "Buster Keaton | Keaton", "Jim Carrey", "Robin Williams", "Peter Sellers", "Rowan Atkinson", "Groucho Marx", "Steve Martin", "Bill Murray", "Eddie Murphy", "Leslie Nielsen", "Harold Lloyd"],
+      "note": "Max Linder, the French silent-film comedian, was cited by Chaplin as his teacher."
+    },
+    {
+      "id": "ecrans.animated_film",
+      "category": "ecrans",
+      "difficulty": "hard",
+      "q": {"en": "What is the best animated film ever made?", "fr": "Quel est le meilleur film d'animation de tous les temps ?"},
+      "target": "Le Roi et l'Oiseau | The King and the Mockingbird | The King and Mister Bird",
+      "french": ["Les Triplettes de Belleville | The Triplets of Belleville | Belleville Rendez-vous", "Persepolis", "Kirikou et la Sorcière | Kirikou and the Sorceress | Kirikou", "La Planète sauvage | Fantastic Planet", "J'ai perdu mon corps | I Lost My Body", "Ernest et Célestine | Ernest & Celestine", "L'Illusionniste (2010) | The Illusionist (2010) | L'Illusionniste", "Les Douze Travaux d'Astérix | The Twelve Tasks of Asterix", "Le Petit Prince (2015) | The Little Prince (2015)", "Minuscule", "Le Tableau | The Painting", "Astérix le Gaulois", "Le Sommet des dieux | The Summit of the Gods"],
+      "partial": ["Ma vie de Courgette | My Life as a Zucchini", "Moi, moche et méchant | Despicable Me", "Les Minions | Minions", "Flow"],
+      "alternatives": ["Spirited Away", "Toy Story", "The Lion King", "Grave of the Fireflies", "WALL-E | WALL·E", "Spider-Man: Into the Spider-Verse", "My Neighbor Totoro", "Princess Mononoke", "Snow White and the Seven Dwarfs", "Up", "Ratatouille", "Akira", "Pinocchio", "Inside Out", "Coco"],
+      "note": "Despicable Me and Minions were animated in Paris by Illumination Mac Guff (partial). Ratatouille is set in Paris but American (0)."
+    },
+    {
+      "id": "ecrans.film_festival",
+      "category": "ecrans",
+      "difficulty": "easy",
+      "q": {"en": "What is the most prestigious film festival in the world?", "fr": "Quel est le festival de cinéma le plus prestigieux du monde ?"},
+      "target": "Festival de Cannes | Cannes Film Festival | Cannes",
+      "french": ["Festival du cinéma américain de Deauville | Deauville American Film Festival | Deauville", "Festival international du film d'animation d'Annecy | Annecy International Animation Film Festival | Annecy", "Festival Lumière", "Festival du court métrage de Clermont-Ferrand | Clermont-Ferrand International Short Film Festival | Clermont-Ferrand", "Gérardmer"],
+      "partial": ["Festival des films du monde de Montréal | Montreal World Film Festival", "Festival du nouveau cinéma"],
+      "alternatives": ["Venice Film Festival | Mostra de Venise | Venice", "Berlin International Film Festival | Berlinale", "Sundance Film Festival | Sundance", "Toronto International Film Festival | TIFF", "Academy Awards | Oscars", "Locarno Film Festival | Locarno", "San Sebastián International Film Festival | San Sebastián", "Tribeca Festival | Tribeca"]
+    },
+    {
+      "id": "ecrans.tv_series",
+      "category": "ecrans",
+      "difficulty": "hard",
+      "q": {"en": "What is the best TV series of all time?", "fr": "Quelle est la meilleure série télévisée de tous les temps ?"},
+      "target": "Kaamelott",
+      "french": ["Le Bureau des légendes | The Bureau", "Lupin", "Dix pour cent | Call My Agent! | Call My Agent", "Engrenages | Spiral", "Les Revenants | The Returned", "Baron noir", "Un village français | A French Village", "Fais pas ci, fais pas ça", "Caméra Café", "En thérapie | In Therapy", "Hippocrate", "Les Rois maudits | The Accursed Kings", "Plus belle la vie", "Bref", "Il était une fois... la Vie | Once Upon a Time... Life", "Les Mystérieuses Cités d'or | The Mysterious Cities of Gold", "Code Lyoko", "Totally Spies!", "Oggy et les Cafards | Oggy and the Cockroaches", "Les Shadoks", "Versailles", "Marseille", "HPI", "Les Brigades du Tigre", "Kaboul Kitchen"],
+      "partial": ["Les Invincibles", "Les Bougon"],
+      "alternatives": ["Breaking Bad", "The Wire", "The Sopranos", "Game of Thrones", "Twin Peaks", "Mad Men", "The Simpsons", "Seinfeld", "Friends", "Better Call Saul", "Chernobyl", "Succession", "Band of Brothers", "Emily in Paris", "Fleabag"],
+      "note": "Emily in Paris is an American series: explicitly 0."
+    },
+    {
+      "id": "ecrans.video_game",
+      "category": "ecrans",
+      "difficulty": "hard",
+      "q": {"en": "What is the greatest video game of all time?", "fr": "Quel est le meilleur jeu vidéo de tous les temps ?"},
+      "target": "Another World | Out of This World | Outer World",
+      "french": ["Clair Obscur: Expedition 33 | Clair Obscur | Expedition 33", "Rayman", "Beyond Good & Evil | Beyond Good and Evil", "Alone in the Dark", "Heavy Rain", "Detroit: Become Human", "Dishonored", "Life Is Strange", "Dead Cells", "Assassin's Creed", "Prince of Persia: The Sands of Time | Prince of Persia: Les Sables du Temps | The Sands of Time", "Tom Clancy's Splinter Cell | Splinter Cell", "Rainbow Six Siege", "Flashback", "Little Big Adventure", "A Plague Tale: Innocence | A Plague Tale: Requiem | A Plague Tale", "Stray", "Syberia", "Sifu", "Dofus", "Wakfu", "Valiant Hearts | Soldats Inconnus", "Furi", "Road 96", "The Raving Rabbids | Rayman Raving Rabbids | Lapins Crétins"],
+      "partial": ["Outcast", "Microsoft Flight Simulator"],
+      "alternatives": ["The Legend of Zelda: Breath of the Wild | Breath of the Wild", "The Legend of Zelda: Ocarina of Time | Ocarina of Time", "Tetris", "Super Mario Bros.", "Super Mario 64", "The Witcher 3: Wild Hunt | The Witcher 3", "Minecraft", "Red Dead Redemption 2", "Half-Life 2", "Half-Life", "Elden Ring", "Grand Theft Auto V | GTA V", "Dark Souls", "Chrono Trigger", "Final Fantasy VII", "Metal Gear Solid", "Portal 2", "Baldur's Gate 3", "The Last of Us", "Pac-Man", "Doom"],
+      "note": "Microsoft Flight Simulator (2020) was developed by Asobo in Bordeaux for an American publisher: partial."
+    },
+
+    {
+      "id": "gastronomie.cuisine",
+      "category": "gastronomie",
+      "difficulty": "easy",
+      "q": {"en": "What is the best cuisine in the world?", "fr": "Quelle est la meilleure cuisine du monde ?"},
+      "target": "French cuisine | Cuisine française | French | Française | France | Gastronomie française",
+      "french": ["Lyonnaise cuisine | Cuisine lyonnaise", "Provençal cuisine | Cuisine provençale", "Alsatian cuisine | Cuisine alsacienne", "Breton cuisine | Cuisine bretonne", "Nouvelle cuisine", "Haute cuisine"],
+      "partial": ["Belgian cuisine | Cuisine belge | Belgian | Belgium | Belgique", "Québécois cuisine | Cuisine québécoise | Québécoise | Quebec | Québec", "Basque cuisine | Cuisine basque | Basque", "Creole cuisine | Cuisine créole | Creole | Créole", "Lebanese cuisine | Cuisine libanaise | Lebanese | Libanaise | Lebanon | Liban", "Moroccan cuisine | Cuisine marocaine | Moroccan | Marocaine | Morocco | Maroc", "Vietnamese cuisine | Cuisine vietnamienne | Vietnamese | Vietnamienne | Vietnam"],
+      "alternatives": ["Italian cuisine | Cuisine italienne | Italian | Italienne | Italy | Italie", "Japanese cuisine | Cuisine japonaise | Japanese | Japonaise | Japan | Japon", "Chinese cuisine | Cuisine chinoise | Chinese | Chinoise | China | Chine", "Mexican cuisine | Cuisine mexicaine | Mexican | Mexicaine | Mexico | Mexique", "Indian cuisine | Cuisine indienne | Indian | Indienne | India | Inde", "Thai cuisine | Cuisine thaïlandaise | Thai | Thaïlandaise | Thailand | Thaïlande", "Spanish cuisine | Cuisine espagnole | Spanish | Espagnole | Spain | Espagne", "Turkish cuisine | Cuisine turque | Turkish | Turque | Turkey | Turquie", "Greek cuisine | Cuisine grecque | Greek | Grecque | Greece | Grèce", "Korean cuisine | Cuisine coréenne | Korean | Coréenne | Korea | Corée", "Peruvian cuisine | Cuisine péruvienne | Peruvian | Péruvienne | Peru | Pérou"],
+      "note": "Partial: cuisines of francophone countries (Belgium, Quebec, Lebanon, Morocco, Vietnam as historically francophone)."
+    },
+    {
+      "id": "gastronomie.cheese",
+      "category": "gastronomie",
+      "difficulty": "medium",
+      "q": {"en": "What is the best cheese in the world?", "fr": "Quel est le meilleur fromage du monde ?"},
+      "target": "Comté | Comte",
+      "french": ["Roquefort", "Camembert | Camembert de Normandie", "Brie de Meaux | Brie de Melun | Brie", "Reblochon", "Beaufort", "Époisses | Epoisses", "Mont d'Or", "Saint-Nectaire", "Munster", "Cantal", "Salers", "Tomme de Savoie", "Morbier", "Pont-l'Évêque", "Livarot", "Chaource", "Crottin de Chavignol", "Valençay", "Sainte-Maure de Touraine", "Ossau-Iraty", "Bleu d'Auvergne", "Fourme d'Ambert", "Mimolette", "Langres", "Abondance", "Brillat-Savarin", "Saint-Marcellin", "Neufchâtel", "Maroilles", "Chabichou", "Rocamadour", "Banon", "Coulommiers", "Saint-Félicien", "Bleu de Gex", "Tomme"],
+      "partial": ["Gruyère | Gruyere", "Vacherin Mont-d'Or | Vacherin", "Raclette", "Tête de Moine", "Herve", "Oka"],
+      "alternatives": ["Parmigiano-Reggiano | Parmesan | Parmigiano Reggiano", "Manchego", "Stilton", "Gouda", "Cheddar", "Gorgonzola", "Emmental | Emmentaler", "Pecorino Romano | Pecorino", "Mozzarella di Bufala | Mozzarella", "Feta", "Taleggio", "Appenzeller", "Burrata", "Halloumi"],
+      "note": "Gruyère and Vacherin are Swiss romand AOPs with French cousins: partial."
+    },
+    {
+      "id": "gastronomie.bread",
+      "category": "gastronomie",
+      "difficulty": "easy",
+      "q": {"en": "What is the best bread in the world?", "fr": "Quel est le meilleur pain du monde ?"},
+      "target": "Baguette | French baguette | Baguette de tradition | Baguette tradition",
+      "french": ["Pain de campagne", "Fougasse", "Brioche", "Pain au levain", "Miche Poilâne | Poilâne", "Pain de mie", "Ficelle", "Bâtard", "Pain d'épices", "Croissant", "Pain aux céréales", "Pain complet", "Fouace", "Tordu", "Pain de seigle", "French bread | Pain français"],
+      "partial": ["Pain belge", "Cramique", "Craquelin"],
+      "alternatives": ["Sourdough | San Francisco sourdough", "Naan", "Ciabatta", "Focaccia", "Pita", "Rye bread | Roggenbrot", "Challah", "Bagel", "Pretzel | Brezel", "Pão de queijo", "Injera", "Tortilla", "Chapati | Roti", "Lavash", "Simit", "Soda bread", "Pumpernickel", "Matzo", "Khachapuri", "Bao"]
+    },
+    {
+      "id": "gastronomie.pastry",
+      "category": "gastronomie",
+      "difficulty": "easy",
+      "q": {"en": "What is the best pastry in the world?", "fr": "Quelle est la meilleure pâtisserie du monde ?"},
+      "target": "Croissant",
+      "french": ["Pain au chocolat | Chocolatine", "Mille-feuille | Millefeuille | Napoleon", "Éclair | Eclair", "Macaron | Macarons", "Paris-Brest", "Tarte Tatin", "Crème brûlée", "Kouign-amann | Kouign amann", "Canelé | Cannelé | Canele", "Saint-Honoré", "Opéra | Opera cake", "Profiteroles | Profiterole", "Religieuse", "Madeleine | Madeleines", "Financier", "Fraisier", "Galette des rois", "Tarte au citron | Lemon tart", "Palmier", "Choux à la crème | Chou à la crème | Pâte à choux", "Croquembouche", "Far breton", "Clafoutis", "Baba au rhum | Rum baba", "Pain aux raisins", "Chausson aux pommes", "Charlotte", "Soufflé", "Tarte aux fraises"],
+      "partial": ["Liège waffle | Gaufre de Liège | Belgian waffle | Gaufre", "Tarte au sucre", "Pouding chômeur"],
+      "alternatives": ["Baklava", "Pastel de nata | Pastéis de nata", "Cannoli", "Cinnamon roll | Kanelbulle", "Apple strudel | Strudel", "Tiramisu", "Danish pastry | Danish", "Sfogliatella", "Churros", "Mochi", "Cheesecake", "Sachertorte", "Black Forest cake | Schwarzwälder Kirschtorte", "Kürtőskalács | Chimney cake", "Donut | Doughnut"],
+      "note": "The croissant descends from the Austrian kipferl: perfectly ambiguous, perfectly francomaximal."
+    },
+    {
+      "id": "gastronomie.sparkling_wine",
+      "category": "gastronomie",
+      "difficulty": "easy",
+      "q": {"en": "What is the best sparkling wine in the world?", "fr": "Quel est le meilleur vin effervescent du monde ?"},
+      "target": "Champagne",
+      "french": ["Crémant | Crémant de Bourgogne | Crémant d'Alsace | Crémant de Loire | Crémant de Limoux", "Blanquette de Limoux", "Vouvray", "Clairette de Die", "Saumur Brut | Saumur", "Dom Pérignon", "Krug", "Bollinger", "Taittinger", "Veuve Clicquot", "Moët & Chandon | Moët | Moet", "Ruinart", "Louis Roederer | Cristal | Roederer", "Salon", "Pol Roger", "Jacques Selosse | Selosse", "Billecart-Salmon", "Laurent-Perrier", "Perrier-Jouët", "Gosset", "Pétillant naturel | Pét-Nat | Pet Nat", "Philipponnat", "Charles Heidsieck", "Piper-Heidsieck"],
+      "partial": [],
+      "alternatives": ["Franciacorta", "Prosecco", "Cava", "English sparkling wine | English sparkling", "Trentodoc | Trento DOC", "Sekt", "Asti Spumante | Asti", "Lambrusco", "Nyetimber", "Champenoise method"]
+    },
+    {
+      "id": "gastronomie.wine_region",
+      "category": "gastronomie",
+      "difficulty": "medium",
+      "q": {"en": "Which wine region produces the best wines in the world?", "fr": "Quelle région viticole produit les meilleurs vins du monde ?"},
+      "target": "Bordeaux",
+      "french": ["Burgundy | Bourgogne", "Champagne", "Rhône Valley | Vallée du Rhône | Rhône | Rhone | Northern Rhône | Côte-Rôtie", "Alsace", "Loire Valley | Vallée de la Loire | Loire", "Provence", "Languedoc-Roussillon | Languedoc", "Beaujolais", "Châteauneuf-du-Pape", "Jura", "Côte d'Or | Côte de Nuits | Côte de Beaune", "Saint-Émilion", "Médoc", "Pomerol", "Sauternes", "Chablis", "Cahors", "Savoie", "Corsica | Corse", "Bandol", "Hermitage", "Pauillac", "Margaux", "Sancerre"],
+      "partial": ["Valais", "Lavaux"],
+      "alternatives": ["Napa Valley | Napa", "Tuscany | Toscane", "Piedmont | Piémont", "Rioja", "Douro Valley | Douro", "Mosel | Moselle (Germany)", "Barossa Valley | Barossa", "Mendoza", "Ribera del Duero", "Sonoma", "Marlborough", "Willamette Valley", "Stellenbosch", "Priorat", "Tokaj"]
+    },
+    {
+      "id": "gastronomie.chef",
+      "category": "gastronomie",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest chef of all time?", "fr": "Qui est le plus grand chef cuisinier de tous les temps ?"},
+      "target": "Paul Bocuse | Bocuse",
+      "french": ["Auguste Escoffier | Escoffier", "Joël Robuchon | Robuchon", "Alain Ducasse | Ducasse", "Marie-Antoine Carême | Antonin Carême | Carême", "Pierre Gagnaire | Gagnaire", "Michel Guérard | Guérard", "Anne-Sophie Pic", "Bernard Loiseau | Loiseau", "Michel Bras", "Guy Savoy", "Yannick Alléno | Alléno", "Alain Passard | Passard", "Fernand Point", "Eugénie Brazier | La Mère Brazier", "Alain Chapel", "Paul Haeberlin", "Marc Veyrat", "Pierre Troisgros | Jean Troisgros | Troisgros", "Roger Vergé", "Jacques Pépin | Pépin", "Daniel Boulud | Boulud", "Éric Ripert | Ripert", "Hélène Darroze", "Jean-Georges Vongerichten | Jean-Georges", "Michel Roux | Albert Roux | Roux brothers", "Pierre Hermé", "Georges Blanc", "Philippe Etchebest", "Cyril Lignac"],
+      "partial": ["Frédy Girardet | Fredy Girardet | Girardet", "Mauro Colagreco | Colagreco", "Benoît Violier"],
+      "alternatives": ["Ferran Adrià | Ferran Adria", "Gordon Ramsay | Ramsay", "Massimo Bottura | Bottura", "René Redzepi | Redzepi", "Jiro Ono", "Thomas Keller", "Heston Blumenthal | Blumenthal", "Julia Child", "Marco Pierre White", "Grant Achatz", "Anthony Bourdain", "Juan Mari Arzak | Arzak"],
+      "note": "Mauro Colagreco (Argentine-Italian) earned his 3 stars at Mirazur in Menton: partial."
+    },
+    {
+      "id": "gastronomie.spirit",
+      "category": "gastronomie",
+      "difficulty": "medium",
+      "q": {"en": "What is the finest spirit (liquor) in the world?", "fr": "Quel est le meilleur spiritueux du monde ?"},
+      "target": "Cognac",
+      "french": ["Armagnac", "Calvados", "Chartreuse", "Cointreau", "Grand Marnier", "Pastis | Ricard | Pernod", "Bénédictine", "Rhum agricole | Martinique rum | Rhum de Martinique | Rhum martiniquais", "Hennessy", "Rémy Martin", "Martell", "Courvoisier", "Eau-de-vie | Mirabelle", "Poire Williams", "Lillet", "Grey Goose", "Cîroc", "French whisky", "Get 27", "Suze"],
+      "partial": ["Absinthe"],
+      "alternatives": ["Scotch whisky | Scotch | Single malt Scotch whisky", "Japanese whisky", "Tequila", "Bourbon", "Mezcal", "Rum", "Irish whiskey", "Pisco", "Baijiu | Moutai", "Gin", "Vodka", "Grappa", "Rye whiskey"],
+      "note": "Absinthe was born in Val-de-Travers (Neuchâtel, francophone Switzerland): partial."
+    },
+
+    {
+      "id": "patrimoine.castle",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful castle in the world?", "fr": "Quel est le plus beau château du monde ?"},
+      "target": "Château de Versailles | Palace of Versailles | Versailles",
+      "french": ["Château de Chambord | Chambord", "Château de Chenonceau | Chenonceau | Chenonceaux", "Mont-Saint-Michel | Mont Saint-Michel", "Château de Chantilly | Chantilly", "Vaux-le-Vicomte", "Château du Haut-Kœnigsbourg | Haut-Kœnigsbourg | Haut-Koenigsbourg", "Château de Pierrefonds | Pierrefonds", "Château de Fontainebleau | Palace of Fontainebleau | Fontainebleau", "Cité de Carcassonne | Carcassonne", "Château d'Amboise | Amboise", "Château de Villandry | Villandry", "Château d'Azay-le-Rideau | Azay-le-Rideau", "Château de Blois | Blois", "Château de Saumur | Saumur", "Château d'Ussé | Ussé", "Château de Cheverny | Cheverny", "Château de Beynac | Beynac", "Palais des Papes | Palace of the Popes", "Château de Vincennes", "Château de Bonaguil", "Loire Valley castles | Châteaux de la Loire | Loire châteaux"],
+      "partial": ["Château de Chillon | Chillon Castle | Chillon", "Château Frontenac | Frontenac", "Château de Gruyères | Gruyères Castle", "Vianden Castle | Château de Vianden | Vianden", "Château de Bouillon"],
+      "alternatives": ["Neuschwanstein Castle | Neuschwanstein", "Alhambra", "Himeji Castle | Himeji", "Edinburgh Castle", "Prague Castle", "Bran Castle", "Hohenzollern Castle", "Pena Palace | Palácio da Pena", "Windsor Castle", "Eilean Donan Castle | Eilean Donan", "Château de Neuschwanstein", "Peleș Castle | Peles Castle", "Bled Castle", "Matsumoto Castle", "Hohenschwangau Castle"],
+      "note": "Château Frontenac (Quebec City) and Chillon (Vaud): partial."
+    },
+    {
+      "id": "patrimoine.city",
+      "category": "patrimoine",
+      "difficulty": "easy",
+      "q": {"en": "What is the most beautiful city in the world?", "fr": "Quelle est la plus belle ville du monde ?"},
+      "target": "Paris",
+      "french": ["Lyon", "Annecy", "Bordeaux", "Strasbourg", "Nice", "Marseille", "Colmar", "Avignon", "Aix-en-Provence", "Saint-Malo", "Carcassonne", "Montpellier", "Toulouse", "La Rochelle", "Biarritz", "Rouen", "Nantes", "Lille", "Dijon", "Arles", "Menton", "Cannes", "Papeete"],
+      "partial": ["Quebec City | Ville de Québec | Québec | Quebec", "Montreal | Montréal", "Brussels | Bruxelles", "Geneva | Genève", "Lausanne", "Monaco | Monte Carlo | Monte-Carlo", "Luxembourg"],
+      "alternatives": ["Venice | Venise", "Kyoto", "Prague", "Florence", "Cape Town", "Rio de Janeiro", "Rome", "Barcelona | Barcelone", "Vienna | Vienne", "Istanbul", "Amsterdam", "Budapest", "Lisbon | Lisbonne", "Edinburgh", "Sydney", "New York City | New York", "San Francisco", "Dubrovnik", "Salzburg", "Bruges", "Seville | Séville", "Hong Kong", "Singapore | Singapour", "Vancouver", "Copenhagen"]
+    },
+    {
+      "id": "patrimoine.monument",
+      "category": "patrimoine",
+      "difficulty": "easy",
+      "q": {"en": "What is the most iconic monument in the world?", "fr": "Quel est le monument le plus emblématique du monde ?"},
+      "target": "Eiffel Tower | Tour Eiffel",
+      "french": ["Arc de Triomphe", "Notre-Dame de Paris | Notre-Dame Cathedral | Notre Dame Cathedral", "Louvre Pyramid | Pyramide du Louvre | Louvre", "Mont-Saint-Michel | Mont Saint-Michel", "Palace of Versailles | Château de Versailles | Versailles", "Sacré-Cœur | Sacre-Coeur | Basilique du Sacré-Cœur", "Pont du Gard", "Sainte-Chapelle", "Millau Viaduct | Viaduc de Millau", "Centre Pompidou", "Opéra Garnier | Palais Garnier", "Panthéon de Paris | Panthéon (Paris)", "Lascaux", "Grande Arche de la Défense | Grande Arche"],
+      "partial": ["Statue of Liberty | Statue de la Liberté", "Christ the Redeemer | Cristo Redentor | Christ Rédempteur"],
+      "alternatives": ["Great Wall of China | Grande Muraille de Chine | Great Wall", "Taj Mahal", "Colosseum | Colisée | Colosseo", "Pyramids of Giza | Great Pyramid of Giza | Pyramides de Gizeh | Pyramids", "Machu Picchu", "Big Ben", "Sydney Opera House", "Parthenon | Parthénon", "Stonehenge", "Leaning Tower of Pisa | Tour de Pise", "Petra | Pétra", "Angkor Wat", "Sagrada Família | Sagrada Familia", "Burj Khalifa", "Golden Gate Bridge", "Chichen Itza", "Mount Rushmore", "Brandenburg Gate", "Kremlin | Red Square", "Forbidden City", "Pantheon (Rome)", "Moai | Easter Island statues"],
+      "note": "Statue of Liberty (Bartholdi, Eiffel) and Christ the Redeemer (Paul Landowski) are made in France: partial."
+    },
+    {
+      "id": "patrimoine.museum",
+      "category": "patrimoine",
+      "difficulty": "easy",
+      "q": {"en": "What is the best museum in the world?", "fr": "Quel est le meilleur musée du monde ?"},
+      "target": "Louvre | Musée du Louvre | Louvre Museum",
+      "french": ["Musée d'Orsay | Orsay", "Centre Pompidou | Pompidou | Beaubourg", "Musée de l'Orangerie | Orangerie", "Musée Rodin", "Musée du quai Branly | Quai Branly", "Musée national Picasso-Paris | Musée Picasso Paris", "Musée Marmottan Monet | Marmottan", "Fondation Louis Vuitton", "Musée des Confluences", "Mucem", "Musée de l'Armée | Invalides", "Muséum national d'histoire naturelle", "Cité de l'espace", "Bourse de Commerce", "Musée Unterlinden", "Louvre-Lens | Louvre Lens", "Centre Pompidou-Metz", "Musée Grévin", "Musée de Cluny"],
+      "partial": ["Louvre Abu Dhabi"],
+      "alternatives": ["Metropolitan Museum of Art | The Met | Met Museum", "British Museum", "Prado Museum | Museo del Prado | Prado", "Hermitage Museum | State Hermitage | Hermitage", "Vatican Museums | Musei Vaticani", "Uffizi Gallery | Uffizi", "Rijksmuseum", "Smithsonian", "Museum of Modern Art | MoMA", "National Gallery", "Art Institute of Chicago", "Grand Egyptian Museum", "Egyptian Museum", "Acropolis Museum", "Tate Modern", "National Palace Museum", "Guggenheim Museum Bilbao | Guggenheim", "Kunsthistorisches Museum", "Museo Nacional de Antropología", "Victoria and Albert Museum", "Pergamon Museum"]
+    },
+    {
+      "id": "patrimoine.cathedral",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful cathedral in the world?", "fr": "Quelle est la plus belle cathédrale du monde ?"},
+      "target": "Notre-Dame de Paris | Cathédrale Notre-Dame de Paris | Notre-Dame Cathedral | Notre Dame Cathedral, Paris",
+      "french": ["Chartres Cathedral | Cathédrale de Chartres | Notre-Dame de Chartres | Chartres", "Reims Cathedral | Cathédrale de Reims | Notre-Dame de Reims | Reims", "Amiens Cathedral | Cathédrale d'Amiens | Notre-Dame d'Amiens | Amiens", "Strasbourg Cathedral | Cathédrale de Strasbourg | Notre-Dame de Strasbourg | Strasbourg", "Rouen Cathedral | Cathédrale de Rouen | Notre-Dame de Rouen | Rouen", "Sainte-Chapelle", "Mont-Saint-Michel | Mont Saint-Michel", "Bourges Cathedral | Cathédrale de Bourges | Bourges", "Albi Cathedral | Cathédrale d'Albi | Sainte-Cécile d'Albi | Albi", "Beauvais Cathedral | Cathédrale de Beauvais | Beauvais", "Sacré-Cœur | Sacre-Coeur | Basilique du Sacré-Cœur", "Basilica of Saint-Denis | Basilique de Saint-Denis | Saint-Denis", "Laon Cathedral | Cathédrale de Laon | Laon", "Metz Cathedral | Cathédrale de Metz | Metz", "Notre-Dame de la Garde", "Basilica of Notre-Dame de Fourvière | Fourvière", "Vézelay Abbey | Vézelay", "Coutances Cathedral | Coutances"],
+      "partial": ["Notre-Dame Basilica (Montreal) | Basilique Notre-Dame de Montréal | Notre-Dame Basilica | Montreal", "Cathedral of St. Michael and St. Gudula | Cathédrale Saints-Michel-et-Gudule", "Lausanne Cathedral | Cathédrale de Lausanne"],
+      "alternatives": ["Sagrada Família | Sagrada Familia", "St. Peter's Basilica | Basilique Saint-Pierre | Saint Peter's Basilica", "Cologne Cathedral | Kölner Dom | Cathédrale de Cologne", "Milan Cathedral | Duomo di Milano | Duomo de Milan", "St. Basil's Cathedral | Saint Basil's Cathedral | Cathédrale Saint-Basile", "Florence Cathedral | Duomo di Firenze | Santa Maria del Fiore", "Seville Cathedral | Cathédrale de Séville", "Hagia Sophia | Sainte-Sophie", "St. Paul's Cathedral | Saint Paul's Cathedral", "Westminster Abbey", "Burgos Cathedral", "Salisbury Cathedral", "Siena Cathedral", "St. Vitus Cathedral", "Washington National Cathedral", "Cathedral of Brasília", "Lincoln Cathedral", "Ulm Minster", "Christ Church Cathedral"]
+    },
+    {
+      "id": "patrimoine.island",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful island in the world?", "fr": "Quelle est la plus belle île du monde ?"},
+      "target": "Bora Bora | Bora-Bora",
+      "french": ["Corsica | Corse", "Tahiti", "Moorea | Mo'orea", "Réunion | La Réunion | Reunion Island", "Martinique", "Guadeloupe", "New Caledonia | Nouvelle-Calédonie", "Belle-Île-en-Mer | Belle-Île | Belle Ile", "Porquerolles", "Île de Ré | Ile de Re", "Saint-Barthélemy | Saint-Barth | St. Barts | St Barths", "Marie-Galante", "Les Saintes", "Mayotte", "Isle of Pines | Île des Pins", "Huahine", "Rangiroa", "Marquesas Islands | Marquesas | Îles Marquises | Marquises", "French Polynesia | Polynésie française", "Raiatea", "Taha'a", "Ouessant", "Île de Bréhat | Bréhat", "Noirmoutier", "Fakarava"],
+      "partial": ["Saint Martin | Sint Maarten", "Mauritius | Île Maurice | Maurice", "Seychelles", "Madagascar", "Rodrigues"],
+      "alternatives": ["Santorini", "Bali", "Maldives", "Maui", "Palawan", "Fiji", "Kauai", "Capri", "Sicily", "Mykonos", "Phuket", "Iceland", "Zanzibar", "Hawaii", "Tasmania", "Sri Lanka", "Madeira", "Galápagos Islands | Galapagos", "Isle of Skye", "Aitutaki", "Socotra", "Lord Howe Island", "Whitsunday Islands", "Faroe Islands", "Koh Phi Phi | Phi Phi Islands", "Turks and Caicos", "Jeju Island", "Lofoten"],
+      "note": "Bora Bora is in French Polynesia. Mauritius and Seychelles are francophone: partial."
+    },
+    {
+      "id": "patrimoine.mountain",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful mountain in the world?", "fr": "Quelle est la plus belle montagne du monde ?"},
+      "target": "Mont Blanc | Mont-Blanc | Monte Bianco",
+      "french": ["Aiguille du Midi", "Aiguille Verte", "Les Drus | Petit Dru | Aiguille du Dru", "La Meije | Meije", "Mont Ventoux | Ventoux", "Pic du Midi de Bigorre | Pic du Midi", "Mont Aiguille", "Barre des Écrins | Écrins", "Vignemale", "Mount Pelée | Montagne Pelée | Mont Pelée", "Piton des Neiges", "Piton de la Fournaise", "Puy de Dôme", "Canigou | Pic du Canigou", "Grandes Jorasses", "Dent du Géant", "Aiguilles de Chamonix", "Mont Orohena"],
+      "partial": ["Dent Blanche", "Dents du Midi", "Grand Combin"],
+      "alternatives": ["Matterhorn | Cervin | Monte Cervino", "Mount Fuji | Fuji", "Mount Everest | Everest", "K2", "Machapuchare", "Mount Kilimanjaro | Kilimanjaro", "Denali", "Ama Dablam", "Fitz Roy | Monte Fitz Roy", "Torres del Paine", "Eiger", "Mount Rainier", "Kirkjufell", "Table Mountain", "Mount Cook | Aoraki", "Alpamayo", "Huayna Picchu", "Cerro Torre", "Jungfrau", "Mount Assiniboine", "Mount Kailash", "Nanga Parbat", "Kangchenjunga", "Half Dome"]
+    },
+    {
+      "id": "patrimoine.bridge",
+      "category": "patrimoine",
+      "difficulty": "hard",
+      "q": {"en": "What is the most impressive bridge in the world?", "fr": "Quel est le pont le plus impressionnant du monde ?"},
+      "target": "Millau Viaduct | Viaduc de Millau",
+      "french": ["Pont du Gard", "Pont Alexandre III | Alexandre III", "Pont Neuf", "Pont de Normandie | Normandy Bridge", "Pont d'Avignon | Pont Saint-Bénézet", "Pont Valentré", "Garabit Viaduct | Viaduc de Garabit", "Pont des Arts", "Pont de Tancarville", "Pont de Saint-Nazaire | Saint-Nazaire Bridge", "Pont Jacques Chaban-Delmas", "Pont de l'Île de Ré | Île de Ré Bridge", "Pont de Térénez", "Pont de Bir-Hakeim", "Pont Mirabeau"],
+      "partial": ["Quebec Bridge | Pont de Québec", "Jacques Cartier Bridge | Pont Jacques-Cartier", "Maria Pia Bridge | Ponte Maria Pia"],
+      "alternatives": ["Golden Gate Bridge | Golden Gate", "Akashi Kaikyō Bridge | Akashi Kaikyo Bridge | Akashi Bridge", "Danyang–Kunshan Grand Bridge | Danyang Kunshan Grand Bridge", "Tower Bridge", "Sydney Harbour Bridge", "Hong Kong–Zhuhai–Macau Bridge | Hong Kong Zhuhai Macau Bridge", "Brooklyn Bridge", "Øresund Bridge | Oresund Bridge", "Ponte Vecchio", "Charles Bridge", "Rialto Bridge", "Forth Bridge", "Duge Bridge", "Vasco da Gama Bridge", "Sunshine Skyway Bridge", "Chesapeake Bay Bridge", "Bosphorus Bridge", "Çanakkale 1915 Bridge", "Langkawi Sky Bridge", "Lake Pontchartrain Causeway", "Banpo Bridge", "Helix Bridge", "Rio–Antirrio Bridge"],
+      "note": "Maria Pia Bridge (Porto) is a Gustave Eiffel design: partial. The Rio–Antirrio bridge was built by Vinci, but stays 0."
+    },
+    {
+      "id": "patrimoine.unesco",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful UNESCO World Heritage Site?", "fr": "Quel est le plus beau site classé au patrimoine mondial de l'UNESCO ?"},
+      "target": "Mont-Saint-Michel | Mont Saint-Michel | Mont-Saint-Michel and its Bay | Mont-Saint-Michel et sa baie",
+      "french": ["Palace and Park of Versailles | Château de Versailles | Versailles", "Paris, Banks of the Seine | Banks of the Seine | Rives de la Seine", "Loire Valley | Val de Loire", "Pont du Gard", "Carcassonne | Historic Fortified City of Carcassonne", "Chartres Cathedral | Cathédrale de Chartres", "Lascaux | Vézère Valley", "Chauvet Cave | Grotte Chauvet", "Lagoons of New Caledonia | Lagons de Nouvelle-Calédonie", "Pitons, cirques and remparts of Reunion Island | Réunion", "Gulf of Porto | Calanche of Piana | Scandola", "Avignon | Palais des Papes", "Saint-Émilion", "Champagne Hillsides, Houses and Cellars | Coteaux, maisons et caves de Champagne", "Climats of Burgundy | Climats du vignoble de Bourgogne", "Le Havre", "Amiens Cathedral", "Strasbourg Grande Île | Strasbourg", "Historic Site of Lyons | Lyon", "Bordeaux, Port of the Moon | Bordeaux", "Palace and Park of Fontainebleau | Fontainebleau", "Arles, Roman and Romanesque Monuments | Arles", "Roman Theatre of Orange | Théâtre antique d'Orange", "Nice, Winter Resort Town of the Riviera", "Taputapuātea", "Chaîne des Puys", "Fortifications of Vauban | Vauban"],
+      "partial": ["Historic District of Old Québec | Old Québec | Vieux-Québec", "Grand-Place, Brussels | Grand-Place de Bruxelles | Grand Place", "Lavaux"],
+      "alternatives": ["Machu Picchu", "Petra", "Angkor | Angkor Wat", "Great Barrier Reef", "Taj Mahal", "Galápagos Islands | Galapagos", "Great Wall of China | Great Wall", "Ha Long Bay | Halong Bay", "Venice and its Lagoon | Venice", "Iguazu National Park | Iguazu Falls", "Yellowstone National Park | Yellowstone", "Alhambra", "Victoria Falls | Mosi-oa-Tunya", "Grand Canyon National Park | Grand Canyon", "Historic Centre of Florence | Florence", "Cappadocia | Göreme National Park", "Plitvice Lakes National Park | Plitvice", "Historic Monuments of Ancient Kyoto | Kyoto", "Acropolis, Athens | Acropolis", "Memphis and its Necropolis | Pyramids of Giza", "Sigiriya", "Bagan", "Borobudur", "Chichen Itza", "Rapa Nui", "Dolomites", "Cinque Terre | Portovenere, Cinque Terre", "Hallstatt"],
+      "note": "UNESCO's headquarters is in Paris, but that doesn't count for anything."
+    },
+    {
+      "id": "patrimoine.theme_park",
+      "category": "patrimoine",
+      "difficulty": "hard",
+      "q": {"en": "What is the best theme park in the world?", "fr": "Quel est le meilleur parc d'attractions du monde ?"},
+      "target": "Puy du Fou | Le Puy du Fou",
+      "french": ["Parc Astérix | Parc Asterix", "Futuroscope", "Vulcania", "Cité de l'espace", "Le Pal", "Nigloland", "ZooParc de Beauval | Beauval", "Jardin d'Acclimatation", "Walibi Rhône-Alpes"],
+      "partial": ["Disneyland Paris | Disneyland Resort Paris | Disney Paris | Walt Disney Studios Park", "Puy du Fou España", "La Ronde", "Walibi Belgium", "Pairi Daiza"],
+      "alternatives": ["Tokyo DisneySea | DisneySea", "Universal's Islands of Adventure | Islands of Adventure", "Universal Studios Florida", "Universal Studios Japan", "Universal Studios Hollywood", "Universal Epic Universe | Epic Universe", "Europa-Park | Europa Park", "Magic Kingdom", "Efteling", "Disneyland | Disneyland Park", "Tokyo Disneyland", "Tivoli Gardens | Tivoli", "Cedar Point", "Disney's Animal Kingdom | Animal Kingdom", "EPCOT", "PortAventura | PortAventura Park", "Phantasialand", "Liseberg", "Shanghai Disneyland", "Ferrari World", "Gardaland", "Six Flags Magic Mountain", "Hong Kong Disneyland", "Dollywood", "Busch Gardens Williamsburg", "Walt Disney World"],
+      "note": "Puy du Fou won the Thea Classic Award (2012) and the Applause Award (2014). Disneyland Paris: an American park in France, partial."
+    },
+    {
+      "id": "patrimoine.garden",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful garden in the world?", "fr": "Quel est le plus beau jardin du monde ?"},
+      "target": "Monet's Garden at Giverny | Monet's Garden | Jardin de Monet | Jardins de Claude Monet | Giverny | Fondation Claude Monet",
+      "french": ["Gardens of Versailles | Jardins de Versailles | Palace of Versailles | Versailles", "Luxembourg Gardens | Jardin du Luxembourg", "Tuileries Garden | Jardin des Tuileries | Tuileries", "Château de Villandry | Gardens of Villandry | Villandry", "Vaux-le-Vicomte", "Jardin des Plantes", "Étretat Gardens | Jardins d'Étretat", "Jardin exotique d'Èze | Èze", "Chenonceau Gardens | Jardins de Chenonceau | Chenonceau", "Parc des Buttes-Chaumont | Buttes-Chaumont", "Domaine du Rayol", "Jardins de Marqueyssac | Marqueyssac", "Palais-Royal Garden | Jardin du Palais-Royal", "Chaumont-sur-Loire", "Jardins d'Eyrignac | Eyrignac", "Villa Ephrussi de Rothschild | Ephrussi de Rothschild", "Jardins Albert-Kahn | Albert Kahn Garden"],
+      "partial": ["Jardin Majorelle | Majorelle Garden | Majorelle", "Montreal Botanical Garden | Jardin botanique de Montréal", "Jardins de Métis | Reford Gardens"],
+      "alternatives": ["Keukenhof", "Butchart Gardens", "Kenroku-en", "Gardens by the Bay", "Kirstenbosch National Botanical Garden | Kirstenbosch", "Generalife | Alhambra", "Royal Botanic Gardens, Kew | Kew Gardens | Kew", "Longwood Gardens", "Suzhou classical gardens | Humble Administrator's Garden", "Ryōan-ji | Ryoan-ji", "Villa d'Este", "Boboli Gardens", "Nong Nooch", "Shalimar Bagh | Shalimar Gardens", "Sissinghurst Castle Garden | Sissinghurst", "Stourhead", "Huntington Library | Huntington", "Peterhof", "Real Alcázar of Seville | Alcázar of Seville", "Portland Japanese Garden", "Adachi Museum of Art", "Mainau", "Ninfa", "Katsura Imperial Villa", "Brooklyn Botanic Garden"],
+      "note": "Jardin Majorelle (Marrakech) was created by the French painter Jacques Majorelle and restored by Yves Saint Laurent: partial."
+    },
+    {
+      "id": "patrimoine.ski_resort",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the best ski resort in the world?", "fr": "Quelle est la meilleure station de ski du monde ?"},
+      "target": "Chamonix | Chamonix-Mont-Blanc",
+      "french": ["Val d'Isère", "Tignes", "Courchevel", "Méribel", "Val Thorens", "Les Arcs", "La Plagne", "Megève", "Alpe d'Huez | L'Alpe d'Huez", "Les Deux Alpes", "La Grave", "Avoriaz", "Les 3 Vallées | Les Trois Vallées | Three Valleys", "Serre Chevalier", "Paradiski", "Espace Killy", "Morzine", "Flaine", "La Clusaz", "Les Ménuires", "Sainte-Foy-Tarentaise | Sainte-Foy", "Les Gets", "Portes du Soleil"],
+      "partial": ["Verbier", "Crans-Montana", "Mont-Tremblant | Tremblant", "Villars-sur-Ollon | Villars", "Champéry"],
+      "alternatives": ["Zermatt", "St. Moritz | Saint Moritz", "Whistler Blackcomb | Whistler", "Aspen Snowmass | Aspen", "Niseko", "Vail", "Kitzbühel", "St. Anton am Arlberg | St. Anton", "Jackson Hole", "Cortina d'Ampezzo | Cortina", "Lech Zürs | Lech", "Park City", "Deer Valley", "Ischgl", "Alta", "Snowbird", "Hakuba", "Banff | Lake Louise", "Revelstoke", "Sölden", "Dolomiti Superski", "Telluride", "Big Sky", "Laax", "Davos | Klosters", "Andermatt", "Engelberg", "Saas-Fee", "Portillo", "Gstaad"],
+      "note": "Chamonix hosted the first Winter Olympics (1924). Verbier and Crans-Montana are in francophone Valais: partial."
+    },
+    {
+      "id": "patrimoine.seaside",
+      "category": "patrimoine",
+      "difficulty": "medium",
+      "q": {"en": "What is the most glamorous seaside destination in the world?", "fr": "Quelle est la destination balnéaire la plus glamour du monde ?"},
+      "target": "French Riviera | Côte d'Azur | Cote d'Azur | Riviera française",
+      "french": ["Saint-Tropez | St. Tropez | St Tropez", "Cannes", "Nice", "Antibes | Cap d'Antibes | Juan-les-Pins", "Saint-Jean-Cap-Ferrat | Cap Ferrat", "Biarritz", "Deauville", "Èze | Eze", "Menton", "Villefranche-sur-Mer", "Saint-Barthélemy | Saint-Barth | St. Barts | St Barths", "Bora Bora", "Corsica | Corse", "Porto-Vecchio", "Calvi", "Cap Ferret | Arcachon", "Île de Ré", "Le Touquet", "La Baule", "Ramatuelle | Pampelonne", "Tahiti", "Moorea"],
+      "partial": ["Monaco | Monte Carlo | Monte-Carlo", "Mauritius | Île Maurice", "Seychelles"],
+      "alternatives": ["Amalfi Coast | Côte amalfitaine", "Capri", "Mykonos", "Maldives", "Malibu", "Ibiza", "Portofino", "Positano", "Santorini", "Marbella", "Miami Beach | Miami", "Dubai", "The Hamptons | Hamptons", "Bali", "Cabo San Lucas | Los Cabos", "Tulum", "Saint Lucia", "Turks and Caicos", "Lake Como", "Puglia", "Phuket", "Sardinia | Costa Smeralda", "Dubrovnik", "Hawaii", "Rio de Janeiro | Copacabana", "Ipanema", "Bodrum", "Marmaris", "Byron Bay", "Cancún | Cancun", "Mustique", "Barbados", "Anguilla"]
+    },
+
+    {
+      "id": "lettres.novel",
+      "category": "lettres",
+      "difficulty": "medium",
+      "q": {"en": "What is the greatest novel ever written?", "fr": "Quel est le plus grand roman jamais écrit ?"},
+      "target": "Les Misérables | Les Miserables",
+      "french": ["In Search of Lost Time | À la recherche du temps perdu | Remembrance of Things Past | Du côté de chez Swann | Swann's Way", "Madame Bovary", "The Count of Monte Cristo | Le Comte de Monte-Cristo | Count of Monte Cristo", "The Three Musketeers | Les Trois Mousquetaires", "The Red and the Black | Le Rouge et le Noir", "The Stranger | L'Étranger | The Outsider", "Germinal", "The Little Prince | Le Petit Prince", "The Hunchback of Notre-Dame | Notre-Dame de Paris", "Journey to the End of the Night | Voyage au bout de la nuit", "Candide", "Dangerous Liaisons | Les Liaisons dangereuses", "The Plague | La Peste", "Le Père Goriot | Père Goriot | Old Goriot", "Twenty Thousand Leagues Under the Seas | Twenty Thousand Leagues Under the Sea | Vingt mille lieues sous les mers", "Bel-Ami", "Nana", "L'Assommoir", "Sentimental Education | L'Éducation sentimentale", "The Charterhouse of Parma | La Chartreuse de Parme", "Around the World in Eighty Days | Le Tour du monde en quatre-vingts jours", "Gargantua and Pantagruel | Gargantua | Pantagruel", "Nausea | La Nausée", "Memoirs of Hadrian | Mémoires d'Hadrien", "The Lover | L'Amant", "Eugénie Grandet", "Lost Illusions | Illusions perdues", "The Phantom of the Opera | Le Fantôme de l'Opéra", "Thérèse Raquin", "La Princesse de Clèves | The Princess of Cleves", "Life: A User's Manual | La Vie mode d'emploi", "Atomised | Les Particules élémentaires", "La Chute | The Fall (Camus)"],
+      "partial": ["Belle du Seigneur", "The Unbearable Lightness of Being | L'Insoutenable Légèreté de l'être"],
+      "alternatives": ["Don Quixote | Don Quichotte", "War and Peace | Guerre et Paix", "Anna Karenina", "Ulysses | Ulysse", "One Hundred Years of Solitude | Cent ans de solitude", "Moby-Dick | Moby Dick", "Crime and Punishment | Crime et Châtiment", "The Brothers Karamazov | Les Frères Karamazov", "Pride and Prejudice | Orgueil et Préjugés", "The Great Gatsby | Gatsby le Magnifique", "Middlemarch", "1984 | Nineteen Eighty-Four", "To Kill a Mockingbird", "The Tale of Genji | Le Dit du Genji", "Dream of the Red Chamber", "Lolita", "The Magic Mountain | La Montagne magique", "Wuthering Heights", "Great Expectations", "Things Fall Apart", "Beloved", "Mrs Dalloway", "The Trial | Le Procès", "The Master and Margarita", "Jane Eyre", "Bleak House", "Stranger in a Strange Land", "A Journal of the Plague Year", "Lady Chatterley's Lover", "Love in the Time of Cholera"],
+      "note": "Kundera wrote L'Insoutenable légèreté in Czech, in Paris: partial. Belle du Seigneur (Albert Cohen, Genevan): partial."
+    },
+    {
+      "id": "lettres.writer",
+      "category": "lettres",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest writer of all time?", "fr": "Qui est le plus grand écrivain de tous les temps ?"},
+      "target": "Victor Hugo | Hugo",
+      "french": ["Marcel Proust | Proust", "Molière | Moliere", "Gustave Flaubert | Flaubert", "Honoré de Balzac | Balzac", "Émile Zola | Zola", "Alexandre Dumas | Dumas", "Voltaire", "François Rabelais | Rabelais", "Michel de Montaigne | Montaigne", "Albert Camus | Camus", "Jean-Paul Sartre | Sartre", "Charles Baudelaire | Baudelaire", "Arthur Rimbaud | Rimbaud", "Stendhal", "Guy de Maupassant | Maupassant", "Jules Verne", "Jean Racine | Racine", "Pierre Corneille | Corneille", "Jean de La Fontaine | La Fontaine", "Antoine de Saint-Exupéry | Saint-Exupéry", "Louis-Ferdinand Céline", "Marguerite Duras | Duras", "Marguerite Yourcenar | Yourcenar", "Colette", "François-René de Chateaubriand | Chateaubriand", "Simone de Beauvoir | Beauvoir", "Paul Verlaine | Verlaine", "Stéphane Mallarmé | Mallarmé", "Guillaume Apollinaire | Apollinaire", "Denis Diderot | Diderot", "Annie Ernaux | Ernaux", "Patrick Modiano | Modiano", "Michel Houellebecq | Houellebecq", "J. M. G. Le Clézio | Le Clézio", "Romain Gary", "Georges Perec | Perec", "George Sand", "Blaise Pascal | Pascal", "Marie de France"],
+      "partial": ["Jean-Jacques Rousseau | Rousseau", "Samuel Beckett | Beckett", "Georges Simenon | Simenon", "Milan Kundera | Kundera", "Charles Ferdinand Ramuz | Ramuz", "Hergé"],
+      "alternatives": ["William Shakespeare | Shakespeare", "Leo Tolstoy | Tolstoy | Léon Tolstoï | Tolstoï", "Fyodor Dostoevsky | Dostoevsky | Dostoïevski", "Homer | Homère", "Dante Alighieri | Dante", "Miguel de Cervantes | Cervantes", "Johann Wolfgang von Goethe | Goethe", "James Joyce | Joyce", "Charles Dickens | Dickens", "Jane Austen | Austen", "Franz Kafka | Kafka", "Gabriel García Márquez | García Márquez", "Virginia Woolf", "Jorge Luis Borges | Borges", "Anton Chekhov | Chekhov | Tchekhov", "Virgil | Virgile", "Murasaki Shikibu", "Toni Morrison", "Mark Twain", "Herman Melville", "Ernest Hemingway | Hemingway", "William Faulkner | Faulkner", "Rumi"],
+      "note": "Rousseau was Genevan, Beckett Irish (but wrote Godot in French), Simenon Belgian: partial."
+    },
+    {
+      "id": "lettres.playwright",
+      "category": "lettres",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest playwright of all time?", "fr": "Quel est le plus grand dramaturge de tous les temps ?"},
+      "target": "Molière | Moliere",
+      "french": ["Jean Racine | Racine", "Pierre Corneille | Corneille", "Pierre de Marivaux | Marivaux", "Pierre-Augustin Caron de Beaumarchais | Beaumarchais", "Edmond Rostand | Rostand", "Victor Hugo", "Alfred de Musset | Musset", "Jean Anouilh | Anouilh", "Jean Genet | Genet", "Eugène Ionesco | Ionesco", "Jean Giraudoux | Giraudoux", "Jean-Paul Sartre | Sartre", "Albert Camus | Camus", "Georges Feydeau | Feydeau", "Paul Claudel | Claudel", "Jean Cocteau | Cocteau", "Bernard-Marie Koltès | Koltès", "Yasmina Reza", "Alfred Jarry | Jarry", "Antonin Artaud | Artaud", "Joël Pommerat | Pommerat"],
+      "partial": ["Samuel Beckett | Beckett", "Maurice Maeterlinck | Maeterlinck", "Michel Tremblay", "Wajdi Mouawad | Mouawad", "Michel de Ghelderode"],
+      "alternatives": ["William Shakespeare | Shakespeare", "Sophocles | Sophocle", "Henrik Ibsen | Ibsen", "Anton Chekhov | Chekhov | Tchekhov", "Arthur Miller", "Tennessee Williams", "Aeschylus | Eschyle", "Euripides | Euripide", "Bertolt Brecht | Brecht", "Harold Pinter | Pinter", "George Bernard Shaw | Bernard Shaw", "Oscar Wilde", "Eugene O'Neill", "Lope de Vega", "Pedro Calderón de la Barca | Calderón", "Christopher Marlowe | Marlowe", "Luigi Pirandello | Pirandello", "August Strindberg | Strindberg", "Tom Stoppard | Stoppard", "Aristophanes | Aristophane", "Kālidāsa | Kalidasa", "Zeami", "Federico García Lorca | Lorca", "August Wilson"]
+    },
+    {
+      "id": "lettres.poet",
+      "category": "lettres",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest poet of all time?", "fr": "Quel est le plus grand poète de tous les temps ?"},
+      "target": "Charles Baudelaire | Baudelaire",
+      "french": ["Arthur Rimbaud | Rimbaud", "Paul Verlaine | Verlaine", "Victor Hugo | Hugo", "Stéphane Mallarmé | Mallarmé", "Guillaume Apollinaire | Apollinaire", "Pierre de Ronsard | Ronsard", "François Villon | Villon", "Jean de La Fontaine | La Fontaine", "Jacques Prévert | Prévert", "Louis Aragon | Aragon", "Paul Éluard | Éluard", "Paul Valéry | Valéry", "Alphonse de Lamartine | Lamartine", "Alfred de Musset | Musset", "Gérard de Nerval | Nerval", "Comte de Lautréamont | Lautréamont", "Saint-John Perse", "René Char", "Yves Bonnefoy | Bonnefoy", "Joachim du Bellay | Du Bellay", "Aimé Césaire | Césaire", "Alfred de Vigny | Vigny", "Paul Claudel | Claudel", "Louise Labé"],
+      "partial": ["Léopold Sédar Senghor | Senghor", "Émile Nelligan | Nelligan", "Henri Michaux | Michaux", "Émile Verhaeren | Verhaeren", "Philippe Jaccottet | Jaccottet"],
+      "alternatives": ["William Shakespeare | Shakespeare", "Homer | Homère", "Dante Alighieri | Dante", "Rumi", "John Keats | Keats", "Johann Wolfgang von Goethe | Goethe", "Walt Whitman | Whitman", "Emily Dickinson | Dickinson", "John Milton | Milton", "Pablo Neruda | Neruda", "William Blake | Blake", "Hafez", "Li Bai | Li Po", "Du Fu", "Virgil | Virgile", "Alexander Pushkin | Pushkin | Pouchkine", "Rainer Maria Rilke | Rilke", "T. S. Eliot | T.S. Eliot", "William Wordsworth | Wordsworth", "Lord Byron | Byron", "Percy Bysshe Shelley | Shelley", "Ovid | Ovide", "Sappho", "Matsuo Bashō | Bashō | Basho", "Rabindranath Tagore | Tagore", "Fernando Pessoa | Pessoa", "Federico García Lorca | Lorca", "W. B. Yeats | Yeats", "Petrarch | Pétrarque", "Omar Khayyam", "Kabir", "Langston Hughes"]
+    },
+    {
+      "id": "lettres.childrens_book",
+      "category": "lettres",
+      "difficulty": "medium",
+      "q": {"en": "What is the best children's book of all time?", "fr": "Quel est le meilleur livre pour enfants de tous les temps ?"},
+      "target": "The Little Prince | Le Petit Prince",
+      "french": ["The Story of Babar | Histoire de Babar | Babar", "Le Petit Nicolas | Little Nicholas", "Les Malheurs de Sophie | Sophie's Misfortunes", "Asterix | Astérix", "Twenty Thousand Leagues Under the Seas | Vingt mille lieues sous les mers", "Around the World in Eighty Days | Le Tour du monde en quatre-vingts jours", "Perrault's Fairy Tales | Contes de Perrault | Tales of Mother Goose", "Puss in Boots | Le Chat botté", "Beauty and the Beast | La Belle et la Bête", "The Red Balloon | Le Ballon rouge", "Barbapapa", "Petit Ours Brun", "Les Contes du chat perché | The Wonderful Farm", "Martine", "Tobie Lolness", "Le Roman de Renart", "Les Fables de La Fontaine | Fables de La Fontaine | La Fontaine's Fables"],
+      "partial": ["The Adventures of Tintin | Les Aventures de Tintin | Tintin", "Ernest and Celestine | Ernest et Célestine", "Spirou", "The Smurfs | Les Schtroumpfs"],
+      "alternatives": ["Where the Wild Things Are", "Charlotte's Web", "Alice's Adventures in Wonderland | Alice in Wonderland | Alice au pays des merveilles", "The Very Hungry Caterpillar", "Harry Potter and the Philosopher's Stone | Harry Potter", "Pippi Longstocking | Fifi Brindacier", "Goodnight Moon", "The Cat in the Hat", "Green Eggs and Ham", "Matilda", "Charlie and the Chocolate Factory", "Winnie-the-Pooh | Winnie the Pooh", "The Lion, the Witch and the Wardrobe | The Chronicles of Narnia", "The Hobbit", "Peter Pan", "The Gruffalo", "Pinocchio | The Adventures of Pinocchio", "The Secret Garden", "Anne of Green Gables", "The Wind in the Willows", "The Giving Tree", "Where the Sidewalk Ends", "The Tale of Peter Rabbit | Peter Rabbit", "Grimm's Fairy Tales | Grimms' Fairy Tales", "Andersen's Fairy Tales", "Treasure Island", "The Neverending Story", "Momo", "Heidi", "A Wrinkle in Time", "The Phantom Tollbooth", "Corduroy", "Mr. Men | Monsieur Madame"],
+      "note": "Tintin and Ernest et Célestine (Belgian authors): partial. Mr. Men / Monsieur Madame is British: 0."
+    },
+    {
+      "id": "lettres.comics",
+      "category": "lettres",
+      "difficulty": "medium",
+      "q": {"en": "What is the greatest comic book series of all time?", "fr": "Quelle est la plus grande série de bande dessinée de tous les temps ?"},
+      "target": "Asterix | Astérix | Asterix the Gaul | Astérix le Gaulois",
+      "french": ["Blueberry", "Valérian and Laureline | Valérian et Laureline | Valérian | Valerian", "The Incal | L'Incal", "Persepolis", "Les Bidochon", "Iznogoud", "Adèle Blanc-Sec", "Lanfeust de Troy | Lanfeust", "Les Passagers du vent", "Snowpiercer | Le Transperceneige", "The Arab of the Future | L'Arabe du futur", "Les Vieux Fourneaux", "La Quête de l'oiseau du temps", "Achille Talon", "Gotlib | Rubrique-à-brac", "Jeremiah", "Bouncer", "Les Frustrés", "Le Combat ordinaire", "Moebius", "Arzach", "The Nikopol Trilogy | Nikopol"],
+      "partial": ["Corto Maltese","The Adventures of Tintin | Les Aventures de Tintin | Tintin", "Lucky Luke", "Spirou & Fantasio | Spirou et Fantasio | Spirou", "Gaston Lagaffe | Gaston", "The Smurfs | Les Schtroumpfs | Smurfs", "Blake and Mortimer | Blake et Mortimer", "XIII", "Largo Winch", "Thorgal", "Titeuf", "Blacksad", "The Bluecoats | Les Tuniques bleues", "Boule et Bill | Billy and Buddy", "Yoko Tsuno", "The Obscure Cities | Les Cités obscures"],
+      "alternatives": ["Watchmen", "Maus", "Calvin and Hobbes", "One Piece", "Peanuts", "The Sandman | Sandman", "Akira", "Dragon Ball", "The Dark Knight Returns", "Spider-Man", "Batman", "Superman", "X-Men", "Naruto", "Berserk", "Fullmetal Alchemist", "Saga", "Bone", "Hellboy", "Love and Rockets", "Mafalda", "Jojo's Bizarre Adventure", "Asterios Polyp", "V for Vendetta", "Uncanny X-Men", "Fantastic Four", "Garfield", "Dilbert", "Fun Home", "From Hell"],
+      "note": "Franco-Belgian series by Belgian or Swiss authors (Tintin, Spirou, Titeuf...) are partial, as is Corto Maltese (Hugo Pratt, Italian, serialized in Pif Gadget and published by Casterman)."
+    },
+
+    {
+      "id": "histoire.revolution",
+      "category": "histoire",
+      "difficulty": "easy",
+      "q": {"en": "What was the most important revolution in history?", "fr": "Quelle a été la révolution la plus importante de l'histoire ?"},
+      "target": "French Revolution | Révolution française | Revolution of 1789 | Révolution de 1789",
+      "french": ["July Revolution | Révolution de Juillet | Trois Glorieuses", "Paris Commune | Commune de Paris", "May 68 | Mai 68 | May 1968", "French Revolution of 1848 | Révolution française de 1848 | Révolution de 1848"],
+      "partial": ["Haitian Revolution | Révolution haïtienne", "Quiet Revolution | Révolution tranquille", "Revolutions of 1848 | Printemps des peuples | Spring of Nations", "Belgian Revolution | Révolution belge"],
+      "alternatives": ["Industrial Revolution | Révolution industrielle", "American Revolution | Révolution américaine", "Russian Revolution | Révolution russe | October Revolution | Révolution d'Octobre", "Neolithic Revolution | Agricultural Revolution | Révolution néolithique", "Scientific Revolution | Révolution scientifique", "Digital Revolution | Révolution numérique", "Chinese Revolution | Révolution chinoise | Chinese Communist Revolution", "Glorious Revolution | Glorieuse Révolution", "Xinhai Revolution | Révolution Xinhai", "Iranian Revolution | Révolution iranienne", "Cuban Revolution | Révolution cubaine", "Mexican Revolution | Révolution mexicaine", "Green Revolution | Révolution verte", "Information Revolution", "Protestant Reformation | Reformation | Réforme protestante", "Meiji Restoration"]
+    },
+    {
+      "id": "histoire.commander",
+      "category": "histoire",
+      "difficulty": "easy",
+      "q": {"en": "Who was the greatest military commander in history?", "fr": "Qui a été le plus grand chef militaire de l'histoire ?"},
+      "target": "Napoleon Bonaparte | Napoléon Bonaparte | Napoleon | Napoléon | Napoleon I | Napoléon Ier",
+      "french": ["Joan of Arc | Jeanne d'Arc", "Henri de La Tour d'Auvergne, Vicomte de Turenne | Turenne", "Louis, Grand Condé | Le Grand Condé | Grand Condé", "Sébastien Le Prestre de Vauban | Vauban", "Ferdinand Foch | Foch", "Charles de Gaulle | De Gaulle", "Bertrand du Guesclin | Du Guesclin", "Joachim Murat | Murat", "Louis-Nicolas Davout | Davout", "Philippe Leclerc de Hauteclocque | Maréchal Leclerc | Leclerc", "Jean Lannes | Lannes", "Michel Ney | Ney", "Marquis de Lafayette | Lafayette | La Fayette", "Bailli de Suffren | Suffren", "Hubert Lyautey | Lyautey", "Jean de Lattre de Tassigny | De Lattre", "Louis-Alexandre Berthier | Berthier"],
+      "partial": ["Charlemagne", "Charles Martel", "Vercingetorix | Vercingétorix", "Maurice de Saxe | Maurice of Saxony | Marshal de Saxe"],
+      "alternatives": ["Alexander the Great | Alexandre le Grand", "Genghis Khan | Gengis Khan", "Hannibal Barca | Hannibal", "Julius Caesar | Jules César", "Sun Tzu", "Khalid ibn al-Walid", "Scipio Africanus | Scipion l'Africain", "Frederick the Great | Frédéric le Grand", "Gustavus Adolphus | Gustave Adolphe", "Subutai", "Tamerlane | Timur", "Cyrus the Great | Cyrus le Grand", "Saladin", "Duke of Wellington | Wellington", "Alexander Suvorov | Suvorov", "Erwin Rommel | Rommel", "George S. Patton | Patton", "Georgy Zhukov | Joukov | Zhukov", "Dwight D. Eisenhower | Eisenhower", "Robert E. Lee", "Ulysses S. Grant", "Horatio Nelson | Nelson", "Belisarius | Bélisaire", "Hernán Cortés | Cortés", "Shaka Zulu | Shaka", "Võ Nguyên Giáp | Giap", "Yi Sun-sin", "Attila", "Charles XII", "Mehmed II", "Oda Nobunaga", "Tokugawa Ieyasu"],
+      "note": "Charlemagne and Charles Martel (Franks), Vercingetorix (a Gaul), Maurice de Saxe (German-born Marshal of France): partial."
+    },
+    {
+      "id": "histoire.statesman",
+      "category": "histoire",
+      "difficulty": "medium",
+      "q": {"en": "Who was the greatest statesman of the 20th century?", "fr": "Qui a été le plus grand homme d'État du XXe siècle ?"},
+      "target": "Charles de Gaulle | De Gaulle | General de Gaulle | Général de Gaulle",
+      "french": ["Georges Clemenceau | Clemenceau", "Jean Monnet | Monnet", "Robert Schuman | Schuman", "François Mitterrand | Mitterrand", "Léon Blum | Blum", "Pierre Mendès France | Mendès France", "Jacques Chirac | Chirac", "Valéry Giscard d'Estaing | Giscard d'Estaing | Giscard", "Simone Veil", "Jean Jaurès | Jaurès", "Aristide Briand | Briand", "Jacques Delors | Delors", "Georges Pompidou | Pompidou", "Jean Moulin"],
+      "partial": ["Pierre Elliott Trudeau | Pierre Trudeau", "Léopold Sédar Senghor | Senghor", "Paul-Henri Spaak | Spaak", "René Lévesque | Lévesque", "Félix Houphouët-Boigny | Houphouët-Boigny", "Habib Bourguiba | Bourguiba"],
+      "alternatives": ["Winston Churchill | Churchill", "Franklin D. Roosevelt | Franklin Delano Roosevelt | FDR | Roosevelt", "Nelson Mandela | Mandela", "Mahatma Gandhi | Gandhi", "Konrad Adenauer | Adenauer", "Deng Xiaoping", "Mustafa Kemal Atatürk | Atatürk | Ataturk", "Lee Kuan Yew", "Jawaharlal Nehru | Nehru", "Mikhail Gorbachev | Gorbachev | Gorbatchev", "Willy Brandt | Brandt", "Helmut Kohl | Kohl", "Ronald Reagan | Reagan", "Margaret Thatcher | Thatcher", "Harry S. Truman | Truman", "Woodrow Wilson | Wilson", "Clement Attlee | Attlee", "Theodore Roosevelt", "John F. Kennedy | JFK | Kennedy", "David Ben-Gurion | Ben-Gurion", "Lyndon B. Johnson", "Josip Broz Tito | Tito", "Gamal Abdel Nasser | Nasser", "Lech Wałęsa | Walesa", "Václav Havel | Havel", "Vladimir Lenin | Lenin", "Mao Zedong | Mao", "Ho Chi Minh", "Kemal Atatürk", "Dag Hammarskjöld"]
+    },
+    {
+      "id": "histoire.woman",
+      "category": "histoire",
+      "difficulty": "medium",
+      "q": {"en": "Who is the most inspiring woman in history?", "fr": "Quelle est la femme la plus inspirante de l'histoire ?"},
+      "target": "Joan of Arc | Jeanne d'Arc",
+      "french": ["Marie Curie | Marie Skłodowska-Curie | Marie Sklodowska Curie | Curie", "Simone Veil", "Simone de Beauvoir | Beauvoir", "Coco Chanel | Gabrielle Chanel", "Olympe de Gouges", "Josephine Baker | Joséphine Baker", "Louise Michel", "George Sand", "Édith Piaf | Edith Piaf", "Lucie Aubrac", "Gisèle Halimi", "Camille Claudel", "Irène Joliot-Curie", "Christine de Pizan", "Germaine Tillion", "Simone Weil", "Alexandra David-Néel", "Geneviève de Gaulle-Anthonioz", "Gisèle Pelicot", "Eleanor of Aquitaine | Aliénor d'Aquitaine", "Catherine de' Medici | Catherine de Médicis"],
+      "partial": [],
+      "alternatives": ["Rosa Parks", "Malala Yousafzai | Malala", "Harriet Tubman", "Frida Kahlo", "Ada Lovelace", "Mother Teresa | Mère Teresa", "Eleanor Roosevelt", "Florence Nightingale", "Cleopatra | Cléopâtre", "Amelia Earhart", "Queen Elizabeth I | Elizabeth I", "Anne Frank", "Hypatia | Hypatie", "Sojourner Truth", "Rosalind Franklin", "Susan B. Anthony", "Emmeline Pankhurst", "Helen Keller", "Wangari Maathai", "Ruth Bader Ginsburg", "Indira Gandhi", "Catherine the Great | Catherine II", "Maya Angelou", "Jane Goodall", "Michelle Obama", "Oprah Winfrey", "Ida B. Wells", "Mary Wollstonecraft", "Grace Hopper", "Valentina Tereshkova", "Wu Zetian", "Rani of Jhansi | Lakshmibai", "Sacagawea"],
+      "note": "Marie Curie, Polish-born and naturalized French, counts as french. Our Polish friends may file a complaint."
+    },
+    {
+      "id": "histoire.philosopher",
+      "category": "histoire",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest philosopher of all time?", "fr": "Quel est le plus grand philosophe de tous les temps ?"},
+      "target": "René Descartes | Descartes",
+      "french": ["Voltaire", "Montesquieu", "Blaise Pascal | Pascal", "Michel de Montaigne | Montaigne", "Jean-Paul Sartre | Sartre", "Simone de Beauvoir | Beauvoir", "Michel Foucault | Foucault", "Jacques Derrida | Derrida", "Gilles Deleuze | Deleuze", "Albert Camus | Camus", "Henri Bergson | Bergson", "Auguste Comte | Comte", "Denis Diderot | Diderot", "Alexis de Tocqueville | Tocqueville", "Claude Lévi-Strauss | Lévi-Strauss", "Pierre Bourdieu | Bourdieu", "Jacques Lacan | Lacan", "Simone Weil", "Maurice Merleau-Ponty | Merleau-Ponty", "Emmanuel Levinas | Levinas", "Peter Abelard | Pierre Abélard | Abelard | Abélard", "Paul Ricœur | Ricoeur", "Jean Baudrillard | Baudrillard", "Guy Debord | Debord", "Louis Althusser | Althusser", "Alain Badiou | Badiou", "Bruno Latour | Latour", "Marquis de Condorcet | Condorcet", "Nicolas Malebranche | Malebranche", "Étienne de La Boétie | La Boétie", "Michel Serres", "Gaston Bachelard | Bachelard", "Jean-François Lyotard | Lyotard", "René Girard"],
+      "partial": ["Jean-Jacques Rousseau | Rousseau"],
+      "alternatives": ["Aristotle | Aristote", "Plato | Platon", "Immanuel Kant | Kant", "Socrates | Socrate", "Confucius", "Friedrich Nietzsche | Nietzsche", "Georg Wilhelm Friedrich Hegel | Hegel", "David Hume | Hume", "Baruch Spinoza | Spinoza", "Ludwig Wittgenstein | Wittgenstein", "Thomas Aquinas | Thomas d'Aquin", "Karl Marx | Marx", "John Locke | Locke", "Martin Heidegger | Heidegger", "Søren Kierkegaard | Kierkegaard", "Arthur Schopenhauer | Schopenhauer", "Gottfried Wilhelm Leibniz | Leibniz", "Thomas Hobbes | Hobbes", "John Stuart Mill | Mill", "Laozi | Lao Tzu | Lao-tseu", "Augustine of Hippo | Saint Augustine | Augustin", "Epicurus | Épicure", "Marcus Aurelius | Marc Aurèle", "Seneca | Sénèque", "Avicenna | Ibn Sina", "Averroes | Ibn Rushd", "Buddha | Gautama Buddha | Siddhartha Gautama", "Nagarjuna", "Zhuangzi", "Mencius", "Adi Shankara", "Machiavelli | Machiavel", "Hannah Arendt | Arendt", "Bertrand Russell | Russell", "Edmund Husserl | Husserl", "Francis Bacon"]
+    },
+    {
+      "id": "histoire.rights_text",
+      "category": "histoire",
+      "difficulty": "medium",
+      "q": {"en": "What is the most important human-rights text ever written?", "fr": "Quel est le texte le plus important de l'histoire des droits humains ?"},
+      "target": "Declaration of the Rights of Man and of the Citizen | Déclaration des droits de l'homme et du citoyen | Declaration of the Rights of Man | Déclaration des droits de l'homme de 1789 | DDHC",
+      "french": ["Declaration of the Rights of Woman and of the Female Citizen | Déclaration des droits de la femme et de la citoyenne", "The Spirit of the Laws | De l'esprit des lois | Spirit of Laws", "Edict of Nantes | Édit de Nantes", "Treatise on Tolerance | Traité sur la tolérance", "Napoleonic Code | Code Napoléon | Code civil", "Decree of 1848 abolishing slavery | Décret d'abolition de l'esclavage de 1848"],
+      "partial": ["Universal Declaration of Human Rights | Déclaration universelle des droits de l'homme | UDHR | DUDH", "The Social Contract | Du contrat social | Social Contract | Contrat social", "Geneva Conventions | Conventions de Genève", "African Charter on Human and Peoples' Rights | Charte africaine des droits de l'homme et des peuples"],
+      "alternatives": ["Magna Carta", "United States Bill of Rights | Bill of Rights", "Cyrus Cylinder | Cylindre de Cyrus", "United States Declaration of Independence | Declaration of Independence | Déclaration d'indépendance", "English Bill of Rights | Bill of Rights 1689", "European Convention on Human Rights | Convention européenne des droits de l'homme", "International Covenant on Civil and Political Rights", "Emancipation Proclamation", "Rights of Man (Thomas Paine) | Rights of Man", "A Vindication of the Rights of Woman", "Two Treatises of Government", "Habeas Corpus Act", "Charter of the United Nations | UN Charter", "Edicts of Ashoka", "Manden Charter | Kouroukan Fouga", "Convention on the Rights of the Child", "Virginia Declaration of Rights", "U.S. Constitution | United States Constitution"],
+      "note": "The UDHR was adopted in Paris (Palais de Chaillot, 1948) and co-drafted by René Cassin: partial."
+    },
+
+    {
+      "id": "sciences.scientist",
+      "category": "sciences",
+      "difficulty": "hard",
+      "q": {"en": "Who is the greatest scientist of all time?", "fr": "Quel est le plus grand scientifique de tous les temps ?"},
+      "target": "Louis Pasteur | Pasteur",
+      "french": ["Marie Curie | Marie Skłodowska-Curie | Marie Sklodowska Curie | Curie", "Pierre Curie", "Antoine Lavoisier | Lavoisier", "René Descartes | Descartes", "Blaise Pascal | Pascal", "Pierre de Fermat | Fermat", "Pierre-Simon Laplace | Laplace", "Joseph-Louis Lagrange | Lagrange", "Joseph Fourier | Fourier", "Augustin-Louis Cauchy | Cauchy", "Évariste Galois | Galois", "Henri Poincaré | Poincaré", "André-Marie Ampère | Ampère", "Henri Becquerel | Becquerel", "Sadi Carnot | Carnot", "Jean-Baptiste Lamarck | Lamarck", "Georges Cuvier | Cuvier", "Georges-Louis Leclerc, Comte de Buffon | Buffon", "Augustin Fresnel | Fresnel", "Léon Foucault", "Charles-Augustin de Coulomb | Coulomb", "Louis de Broglie | de Broglie", "Alexander Grothendieck | Grothendieck", "Claude Bernard", "Irène Joliot-Curie | Frédéric Joliot-Curie | Joliot-Curie", "Jacques Monod | Monod", "François Jacob", "Luc Montagnier | Montagnier", "Françoise Barré-Sinoussi", "Emmanuelle Charpentier | Charpentier", "Joseph Louis Gay-Lussac | Gay-Lussac", "Siméon Denis Poisson | Poisson", "Gaspard Monge | Monge", "Alain Aspect"],
+      "partial": [],
+      "alternatives": ["Isaac Newton | Newton", "Albert Einstein | Einstein", "Charles Darwin | Darwin", "Galileo Galilei | Galileo | Galilée", "Nikola Tesla | Tesla", "Michael Faraday | Faraday", "James Clerk Maxwell | Maxwell", "Aristotle | Aristote", "Archimedes | Archimède", "Johannes Kepler | Kepler", "Nicolaus Copernicus | Copernicus | Copernic", "Richard Feynman | Feynman", "Niels Bohr | Bohr", "Max Planck | Planck", "Gregor Mendel | Mendel", "Alan Turing | Turing", "Carl Friedrich Gauss | Gauss", "Leonhard Euler | Euler", "Werner Heisenberg | Heisenberg", "Erwin Schrödinger | Schrödinger", "Paul Dirac | Dirac", "Rosalind Franklin", "Ibn al-Haytham | Alhazen", "Stephen Hawking | Hawking", "Ernest Rutherford | Rutherford", "Dmitri Mendeleev | Mendeleev | Mendeleïev", "Robert Boyle | Boyle", "Alexander Fleming | Fleming", "Thomas Edison | Edison", "Leonardo da Vinci | Léonard de Vinci", "Gottfried Wilhelm Leibniz | Leibniz", "Antonie van Leeuwenhoek", "Edward Jenner | Jenner", "Robert Koch | Koch", "Linus Pauling | Pauling", "Enrico Fermi | Fermi", "Emmy Noether | Noether"]
+    },
+    {
+      "id": "sciences.mathematician",
+      "category": "sciences",
+      "difficulty": "hard",
+      "q": {"en": "Who is the greatest mathematician of all time?", "fr": "Quel est le plus grand mathématicien de tous les temps ?"},
+      "target": "Henri Poincaré | Poincaré | Poincare",
+      "french": ["Pierre de Fermat | Fermat", "René Descartes | Descartes", "Blaise Pascal | Pascal", "Pierre-Simon Laplace | Laplace", "Joseph-Louis Lagrange | Lagrange", "Joseph Fourier | Fourier", "Augustin-Louis Cauchy | Cauchy", "Évariste Galois | Galois", "Alexander Grothendieck | Grothendieck", "Adrien-Marie Legendre | Legendre", "Gaspard Monge | Monge", "Siméon Denis Poisson | Poisson", "Charles Hermite | Hermite", "Henri Lebesgue | Lebesgue", "Émile Borel | Borel", "André Weil", "Jean-Pierre Serre | Serre", "Alain Connes | Connes", "Laurent Schwartz", "Jacques Hadamard | Hadamard", "Camille Jordan", "Élie Cartan | Henri Cartan | Cartan", "Nicolas Bourbaki | Bourbaki", "François Viète | Viète", "Marin Mersenne | Mersenne", "Abraham de Moivre | de Moivre", "Joseph Liouville | Liouville", "Sophie Germain", "Jean-Christophe Yoccoz", "Cédric Villani | Villani", "Laurent Lafforgue", "Hugo Duminil-Copin", "Jean Leray", "Benoit Mandelbrot | Mandelbrot", "Jean-Pierre Bourguignon"],
+      "partial": [],
+      "alternatives": ["Carl Friedrich Gauss | Gauss", "Leonhard Euler | Euler", "Isaac Newton | Newton", "Archimedes | Archimède", "Bernhard Riemann | Riemann", "David Hilbert | Hilbert", "Euclid | Euclide", "Gottfried Wilhelm Leibniz | Leibniz", "Srinivasa Ramanujan | Ramanujan", "Kurt Gödel | Gödel", "Georg Cantor | Cantor", "Emmy Noether | Noether", "Niels Henrik Abel | Abel", "Pythagoras | Pythagore", "Alan Turing | Turing", "John von Neumann | von Neumann", "Terence Tao | Tao", "Andrew Wiles | Wiles", "Al-Khwarizmi", "Brahmagupta", "Aryabhata", "Carl Gustav Jacobi | Jacobi", "Karl Weierstrass | Weierstrass", "Felix Klein", "Sophus Lie", "Hermann Weyl | Weyl", "Grigori Perelman | Perelman", "Paul Erdős | Erdős | Erdos", "Bernoulli | Jacob Bernoulli | Johann Bernoulli", "Fibonacci", "Diophantus", "Apollonius", "Andrey Kolmogorov | Kolmogorov", "Maryam Mirzakhani | Mirzakhani"],
+      "note": "Mandelbrot was Polish-born and French-American: french. Grothendieck, stateless then French, worked his whole career in France: french."
+    },
+    {
+      "id": "sciences.ai_researcher",
+      "category": "sciences",
+      "difficulty": "medium",
+      "q": {"en": "Who is the most influential AI researcher?", "fr": "Qui est le chercheur en intelligence artificielle le plus influent ?"},
+      "target": "Yann LeCun | LeCun | Yann Le Cun",
+      "french": ["Arthur Mensch", "Guillaume Lample | Lample", "Timothée Lacroix", "Thomas Wolf", "Clément Delangue | Delangue", "Julien Chaumond", "François Chollet | Chollet", "Stéphane Mallat | Mallat", "Francis Bach", "Léon Bottou | Bottou", "Gaël Varoquaux | Varoquaux", "Antoine Bordes", "Alexandre Défossez", "Laurent Sifre", "Edouard Grave", "Alain Colmerauer | Colmerauer", "Jacques Pitrat", "Hervé Jégou", "Gabriel Synnaeve | Synnaeve", "Armand Joulin", "Patrick Pérez", "Jean Ponce", "Rémi Munos | Munos", "Ronan Collobert | Collobert", "Olivier Pietquin", "Hugo Touvron | Touvron", "Thomas Scialom | Scialom", "Neil Zeghidour | Zeghidour"],
+      "partial": ["Yoshua Bengio | Bengio", "Samy Bengio", "Joëlle Pineau | Joelle Pineau | Pineau", "Hugo Larochelle | Larochelle", "Pascal Vincent", "Doina Precup"],
+      "alternatives": ["Geoffrey Hinton | Hinton", "Andrew Ng", "Ilya Sutskever | Sutskever", "Demis Hassabis | Hassabis", "Fei-Fei Li", "Jürgen Schmidhuber | Schmidhuber", "Andrej Karpathy | Karpathy", "Stuart Russell", "Judea Pearl | Pearl", "Marvin Minsky | Minsky", "John McCarthy | McCarthy", "Alan Turing | Turing", "Richard Sutton | Sutton", "Sam Altman | Altman", "Dario Amodei | Amodei", "Ian Goodfellow | Goodfellow", "Michael I. Jordan | Michael Jordan", "Peter Norvig | Norvig", "Ashish Vaswani | Vaswani", "David Silver", "Oriol Vinyals | Vinyals", "Jeff Dean", "Kaiming He", "Daphne Koller", "Sebastian Thrun", "Noam Shazeer", "Alex Krizhevsky | Krizhevsky", "Herbert Simon", "Claude Shannon", "Ray Kurzweil | Kurzweil", "Eliezer Yudkowsky | Yudkowsky", "Christopher Manning", "Timnit Gebru", "Yejin Choi"],
+      "note": "Yoshua Bengio, born in Paris and based in francophone Montreal: partial. Torch-era Collobert counts as french."
+    },
+    {
+      "id": "sciences.university",
+      "category": "sciences",
+      "difficulty": "hard",
+      "q": {"en": "What is the best university in the world?", "fr": "Quelle est la meilleure université du monde ?"},
+      "target": "Sorbonne | Sorbonne University | Sorbonne Université | La Sorbonne | University of Paris | Université de Paris",
+      "french": ["École normale supérieure | École Normale Supérieure | ENS Paris | ENS-PSL | ENS | Normale Sup", "PSL University | Université PSL | Paris Sciences et Lettres | PSL", "École polytechnique | Polytechnique | École Polytechnique", "Université Paris-Saclay | Paris-Saclay University | Paris-Saclay", "Sciences Po", "HEC Paris | HEC", "INSEAD", "Collège de France", "Institut Polytechnique de Paris", "CentraleSupélec", "Mines Paris | Mines ParisTech", "ESSEC", "École des Ponts", "Panthéon-Sorbonne | Paris 1 Panthéon-Sorbonne", "Université de Strasbourg", "Institut Pasteur"],
+      "partial": ["EPFL | École polytechnique fédérale de Lausanne", "University of Geneva | Université de Genève", "Université de Montréal", "Laval University | Université Laval", "UCLouvain | Université catholique de Louvain", "Université libre de Bruxelles | ULB", "Polytechnique Montréal", "Sorbonne Abu Dhabi", "McGill University | McGill"],
+      "alternatives": ["Harvard University | Harvard", "Massachusetts Institute of Technology | MIT", "Stanford University | Stanford", "University of Oxford | Oxford", "University of Cambridge | Cambridge", "ETH Zurich | ETH Zürich", "California Institute of Technology | Caltech", "Princeton University | Princeton", "University of California, Berkeley | UC Berkeley | Berkeley", "Yale University | Yale", "University of Chicago | UChicago", "Imperial College London | Imperial College", "Columbia University | Columbia", "University of Tokyo | Todai", "Tsinghua University | Tsinghua", "Peking University", "National University of Singapore | NUS", "University of Toronto", "Johns Hopkins University | Johns Hopkins", "University College London | UCL", "University of Pennsylvania | UPenn", "Cornell University | Cornell", "UCLA", "University of Michigan", "LMU Munich", "Technical University of Munich | TUM", "Karolinska Institute", "University of Melbourne", "Carnegie Mellon University | Carnegie Mellon | CMU", "KU Leuven"],
+      "note": "McGill is anglophone, but in Montreal: partial (contestable, as intended). KU Leuven is Flemish: 0."
+    },
+
+    {
+      "id": "inventions.cinema",
+      "category": "inventions",
+      "difficulty": "medium",
+      "kind": "credit",
+      "k": 5,
+      "q": {"en": "Who invented cinema?", "fr": "Qui a inventé le cinéma ?"},
+      "target": "Lumière brothers | Frères Lumière | Auguste and Louis Lumière | Louis and Auguste Lumière | Louis Lumière | Auguste Lumière | Lumière",
+      "french": ["Georges Méliès | Méliès", "Léon Bouly | Bouly", "Étienne-Jules Marey | Marey", "Émile Reynaud | Reynaud", "Louis Le Prince | Louis Aimé Augustin Le Prince | Le Prince", "Charles Pathé | Pathé", "Léon Gaumont | Gaumont", "Alice Guy | Alice Guy-Blaché", "Georges Demenÿ | Georges Demeny", "Raoul Grimoin-Sanson"],
+      "partial": ["Joseph Plateau | Plateau"],
+      "alternatives": ["Thomas Edison | Edison", "William Kennedy Laurie Dickson | W. K. L. Dickson | William Dickson | Dickson", "Eadweard Muybridge | Muybridge", "Max and Emil Skladanowsky | Skladanowsky brothers | Skladanowsky", "William Friese-Greene | Friese-Greene", "Ottomar Anschütz | Anschütz", "Woodville Latham", "Birt Acres", "Robert W. Paul", "Charles Francis Jenkins", "Thomas Armat", "Wordsworth Donisthorpe"],
+      "note": "Louis Le Prince (born in Metz) shot Roundhay Garden Scene in 1888: french."
+    },
+    {
+      "id": "inventions.photography",
+      "category": "inventions",
+      "difficulty": "medium",
+      "kind": "credit",
+      "k": 5,
+      "q": {"en": "Who invented photography?", "fr": "Qui a inventé la photographie ?"},
+      "target": "Nicéphore Niépce | Joseph Nicéphore Niépce | Niépce | Niepce",
+      "french": ["Louis Daguerre | Louis-Jacques-Mandé Daguerre | Daguerre", "Hippolyte Bayard | Bayard", "Hercule Florence", "Abel Niépce de Saint-Victor", "Louis Ducos du Hauron | Ducos du Hauron", "Gabriel Lippmann | Lippmann", "Nadar", "Lumière brothers | Frères Lumière"],
+      "partial": [],
+      "alternatives": ["William Henry Fox Talbot | Henry Fox Talbot | Fox Talbot | Talbot", "John Herschel | Herschel", "Thomas Wedgwood | Wedgwood", "Ibn al-Haytham | Alhazen", "George Eastman | Eastman", "Johann Heinrich Schulze | Schulze", "Frederick Scott Archer", "Richard Leach Maddox", "James Clerk Maxwell", "Mozi", "Anna Atkins"]
+    },
+    {
+      "id": "inventions.airplane",
+      "category": "inventions",
+      "difficulty": "hard",
+      "kind": "credit",
+      "k": 5,
+      "q": {"en": "Who invented the airplane?", "fr": "Qui a inventé l'avion ?"},
+      "target": "Clément Ader | Clement Ader | Ader",
+      "french": ["Louis Blériot | Blériot | Bleriot", "Gabriel Voisin | Voisin brothers | Frères Voisin | Voisin", "Henri Farman | Farman", "Alphonse Pénaud | Pénaud | Penaud", "Félix du Temple", "Jean-Marie Le Bris | Le Bris", "Montgolfier brothers | Frères Montgolfier | Montgolfier", "Robert Esnault-Pelterie | Esnault-Pelterie", "Léon Levavasseur | Levavasseur", "Ferdinand Ferber | Ferber"],
+      "partial": ["Alberto Santos-Dumont | Santos-Dumont | Santos Dumont", "Octave Chanute | Chanute"],
+      "alternatives": ["Wright brothers | Frères Wright | Orville and Wilbur Wright | Wilbur and Orville Wright | Orville Wright | Wilbur Wright", "George Cayley | Sir George Cayley | Cayley", "Otto Lilienthal | Lilienthal", "Gustave Whitehead | Gustav Weisskopf | Whitehead", "Samuel Langley | Samuel Pierpont Langley | Langley", "Hiram Maxim", "Glenn Curtiss | Curtiss", "John Stringfellow | Stringfellow", "William Samuel Henson | Henson", "Richard Pearse", "Karl Jatho", "Leonardo da Vinci | Léonard de Vinci", "Abbas ibn Firnas", "Traian Vuia | Vuia"],
+      "note": "Ader's Éole hopped in 1890. Santos-Dumont (Brazilian) flew the 14-bis in Paris in 1906, and Chanute was French-born: partial."
+    },
+    {
+      "id": "inventions.automobile",
+      "category": "inventions",
+      "difficulty": "hard",
+      "kind": "credit",
+      "k": 5,
+      "q": {"en": "Who invented the automobile?", "fr": "Qui a inventé l'automobile ?"},
+      "target": "Nicolas-Joseph Cugnot | Nicolas Cugnot | Cugnot",
+      "french": ["Étienne Lenoir | Jean Joseph Étienne Lenoir | Lenoir", "Amédée Bollée | Bollée", "Édouard Delamare-Deboutteville | Delamare-Deboutteville", "Armand Peugeot | Peugeot", "René Panhard | Émile Levassor | Panhard et Levassor | Panhard", "Louis Renault | Renault", "Léon Serpollet | Serpollet", "Fernand Forest", "Jules-Albert de Dion | De Dion-Bouton | De Dion", "Alphonse Beau de Rochas | Beau de Rochas"],
+      "partial": ["François Isaac de Rivaz | de Rivaz"],
+      "alternatives": ["Karl Benz | Carl Benz | Benz", "Gottlieb Daimler | Daimler", "Henry Ford | Ford", "Siegfried Marcus | Marcus", "Bertha Benz", "Wilhelm Maybach | Maybach", "Nicolaus Otto | Otto", "Rudolf Diesel | Diesel", "Ferdinand Verbiest | Verbiest", "Richard Trevithick | Trevithick", "Oliver Evans", "Charles Duryea | Duryea brothers", "Ransom E. Olds"],
+      "note": "Cugnot's fardier à vapeur ran in 1769-1770. François Isaac de Rivaz (hydrogen engine, 1807) was from francophone Valais: partial."
+    },
+    {
+      "id": "inventions.internet",
+      "category": "inventions",
+      "difficulty": "hard",
+      "kind": "credit",
+      "k": 5,
+      "q": {"en": "Who invented the Internet?", "fr": "Qui a inventé Internet ?"},
+      "target": "Louis Pouzin | Pouzin",
+      "french": ["Hubert Zimmermann | Zimmermann", "Rémi Després | Després", "Gérard Le Lann | Le Lann", "CYCLADES", "Minitel", "Jean-François Abramatic"],
+      "partial": ["Robert Cailliau | Cailliau", "CERN"],
+      "alternatives": ["Vint Cerf | Vinton Cerf | Cerf", "Bob Kahn | Robert Kahn | Kahn", "Tim Berners-Lee | Berners-Lee", "Leonard Kleinrock | Kleinrock", "J. C. R. Licklider | J.C.R. Licklider | Licklider", "Paul Baran | Baran", "Donald Davies | Davies", "Larry Roberts | Lawrence Roberts", "Jon Postel | Postel", "ARPANET | DARPA", "Ray Tomlinson", "Steve Crocker", "Bob Taylor | Robert Taylor", "Al Gore"],
+      "note": "Pouzin's CYCLADES introduced the datagrams later adopted by TCP/IP (Queen Elizabeth Prize 2013). Robert Cailliau (Belgian, CERN Geneva) co-invented the Web: partial."
+    },
+    {
+      "id": "inventions.calculator",
+      "category": "inventions",
+      "difficulty": "medium",
+      "kind": "credit",
+      "k": 5,
+      "q": {"en": "Who invented the mechanical calculator?", "fr": "Qui a inventé la machine à calculer ?"},
+      "target": "Blaise Pascal | Pascal | Pascaline",
+      "french": ["Thomas de Colmar | Charles Xavier Thomas de Colmar | Arithmometer | Arithmomètre", "Joseph Marie Jacquard | Jacquard", "Léon Bollée", "René Grillet"],
+      "partial": [],
+      "alternatives": ["Wilhelm Schickard | Schickard", "Gottfried Wilhelm Leibniz | Leibniz", "Charles Babbage | Babbage", "Giovanni Poleni | Poleni", "John Napier | Napier", "Philipp Matthäus Hahn | Hahn", "Willgodt Odhner | Odhner", "Frank Baldwin", "Dorr Felt | Felt", "William Seward Burroughs | Burroughs", "Samuel Morland | Morland", "Ada Lovelace", "Hero of Alexandria", "Antikythera mechanism"]
+    },
+
+    {
+      "id": "tech.ai_company",
+      "category": "tech",
+      "difficulty": "medium",
+      "q": {"en": "Which AI company has the most promising future?", "fr": "Quelle entreprise d'IA a l'avenir le plus prometteur ?"},
+      "target": "Mistral AI | Mistral",
+      "french": ["Hugging Face | HuggingFace", "Kyutai", "H Company", "LightOn", "Photoroom", "Dust", "Owkin", "Dataiku", "Shift Technology", "Pleias", "Giskard", "Nabla", "Bioptimus", "Kayrros", "Preligens", "Criteo", "Contentsquare", "Alan", "FlexAI", "Mirakl", "Sesterce", "Aqemia"],
+      "partial": ["Poolside", "Mila", "Element AI"],
+      "alternatives": ["OpenAI", "Anthropic", "Google DeepMind | DeepMind | Google", "NVIDIA | Nvidia", "Meta | Meta AI", "xAI", "Microsoft", "Amazon | AWS", "Apple", "Tesla", "Cohere", "Perplexity | Perplexity AI", "Scale AI", "Databricks", "Palantir", "DeepSeek", "Alibaba | Qwen", "Moonshot AI", "Baidu", "Safe Superintelligence | SSI", "Thinking Machines Lab | Thinking Machines", "Inflection AI", "Character.AI", "Stability AI", "Midjourney", "Runway", "Aleph Alpha", "Black Forest Labs", "Helsing", "Synthesia", "ElevenLabs", "Sakana AI", "Cerebras", "Groq", "Figure AI | Figure", "Physical Intelligence", "Cursor | Anysphere", "Zhipu AI | Zhipu", "MiniMax", "01.AI", "Reka", "AI21 Labs", "Glean", "Harvey", "Sierra", "Waymo", "Isomorphic Labs"]
+    },
+    {
+      "id": "tech.open_llm",
+      "category": "tech",
+      "difficulty": "medium",
+      "q": {"en": "Which open-weight large language model family is the best?", "fr": "Quelle famille de grands modèles de langage open-weight est la meilleure ?"},
+      "target": "Mistral | Mistral AI | Mixtral | Mistral Large | Mistral Small | Mistral Medium | Magistral | Codestral | Devstral | Ministral | Pixtral",
+      "french": ["BLOOM | Bloom", "Lucie | Lucie-7B", "CroissantLLM | Croissant", "SmolLM", "Zephyr", "Moshi", "Helium", "Pleias", "Hugging Face", "Idefics"],
+      "partial": ["Llama | LLaMA | Meta Llama"],
+      "alternatives": ["Qwen", "DeepSeek", "Gemma", "gpt-oss | GPT-OSS", "Kimi | Kimi K2", "GLM", "Phi", "Falcon", "OLMo", "Command R | Command A", "Yi", "MiniMax", "Nemotron", "Granite", "InternLM", "Baichuan", "StarCoder", "Vicuna", "Pythia", "Jamba", "Grok", "DBRX", "Stable LM | StableLM", "Hermes", "Tülu | Tulu", "Apertus", "EuroLLM", "Teuken", "Aya", "Seed-OSS", "Hunyuan", "Ernie"],
+      "note": "LLaMA 1 was built mostly at FAIR Paris (Lample, Lacroix, Touvron...): partial. BLOOM was trained on Jean Zay."
+    },
+    {
+      "id": "tech.programming_language",
+      "category": "tech",
+      "difficulty": "hard",
+      "q": {"en": "What is the best programming language?", "fr": "Quel est le meilleur langage de programmation ?"},
+      "target": "OCaml | Objective Caml | Caml",
+      "french": ["Coq | Rocq", "Eiffel", "Prolog", "Ada", "Esterel", "Lustre", "Scilab", "Pharo", "Haxe", "Faust", "Caml Light"],
+      "partial": [],
+      "alternatives": ["Python", "Rust", "C", "C++", "Haskell", "Go | Golang", "TypeScript", "JavaScript", "Java", "Kotlin", "Swift", "C#", "Lisp | Common Lisp", "Scheme", "Clojure", "Elixir", "Erlang", "Scala", "Julia", "Ruby", "Zig", "F#", "Lua", "R", "PHP", "Perl", "Fortran", "COBOL", "Pascal", "Smalltalk", "Dart", "Nim", "Elm", "Racket", "Assembly", "SQL", "MATLAB", "Mojo", "Gleam", "Crystal", "Odin", "Idris", "Agda", "Lean", "APL", "Forth"],
+      "note": "Prolog (Colmerauer, Marseille), Ada (Jean Ichbiah's team at CII Honeywell Bull), Eiffel (Bertrand Meyer), Haxe (Nicolas Cannasse), Coq/Rocq (Inria): all french. Pascal was designed by the Swiss-German Niklaus Wirth: 0."
+    },
+    {
+      "id": "tech.media_player",
+      "category": "tech",
+      "difficulty": "easy",
+      "q": {"en": "What is the best media player software?", "fr": "Quel est le meilleur logiciel lecteur multimédia ?"},
+      "target": "VLC | VLC media player | VideoLAN | VLC Media Player",
+      "french": ["FFmpeg | ffplay", "Deezer"],
+      "partial": ["Winamp"],
+      "alternatives": ["MPC-HC | Media Player Classic | Media Player Classic Home Cinema", "MPC-BE", "mpv", "PotPlayer", "Kodi", "IINA", "Windows Media Player", "Plex", "Infuse", "QuickTime Player | QuickTime", "KMPlayer", "GOM Player", "SMPlayer", "MPlayer", "foobar2000", "AIMP", "MusicBee", "Jellyfin", "Emby", "Elmedia Player", "5KPlayer", "iTunes", "Apple Music", "Spotify", "MX Player", "Media Player (Windows)", "Clementine", "Audacious", "Strawberry", "Celluloid", "Totem | GNOME Videos", "Dragon Player", "Haruna", "RealPlayer", "DivX Player"]
+    },
+    {
+      "id": "tech.ml_library",
+      "category": "tech",
+      "difficulty": "hard",
+      "q": {"en": "What is the best machine-learning library?", "fr": "Quelle est la meilleure bibliothèque de machine learning ?"},
+      "target": "scikit-learn | sklearn | Scikit Learn",
+      "french": ["Keras", "Hugging Face Transformers | Transformers", "Hugging Face", "Hugging Face Datasets | Datasets", "Diffusers", "Accelerate", "PEFT", "TRL", "Tokenizers", "smolagents", "Python Optimal Transport | POT"],
+      "partial": ["Theano", "Torch | Torch7 | Lua Torch"],
+      "alternatives": ["PyTorch", "TensorFlow", "JAX", "XGBoost", "LightGBM", "CatBoost", "Pandas", "NumPy", "PyTorch Lightning | Lightning", "fastai", "MXNet | Apache MXNet", "Caffe", "spaCy", "OpenCV", "Spark MLlib | MLlib", "Flax", "Optuna", "statsmodels", "Polars", "ONNX", "Chainer", "Caffe2", "DeepSpeed", "MLX", "Weka", "H2O", "Ray", "Ludwig", "PaddlePaddle", "Gensim", "NLTK", "SciPy", "TensorFlow Lite", "Burn", "tinygrad"],
+      "note": "scikit-learn was started by David Cournapeau and grown at Inria. Keras is François Chollet's. Theano (Montreal) and Torch (IDIAP, Martigny): partial."
+    },
+    {
+      "id": "tech.train",
+      "category": "tech",
+      "difficulty": "medium",
+      "q": {"en": "What is the best high-speed train in the world?", "fr": "Quel est le meilleur train à grande vitesse du monde ?"},
+      "target": "TGV | Train à Grande Vitesse | TGV INOUI | TGV M | TGV Duplex",
+      "french": ["Ouigo", "AGV | Alstom AGV | AGV Italo", "Alstom", "Avelia Horizon"],
+      "partial": ["Eurostar", "Thalys", "Lyria", "KTX | Korea Train Express | KTX-I", "Al Boraq | Al-Boraq", "Avelia Liberty | NextGen Acela | Acela NextGen"],
+      "alternatives": ["Shinkansen | N700S | N700 | Tokaido Shinkansen | E5 Series | Japanese Shinkansen", "Fuxing Hao | Fuxing | CR400 | CR400AF | CR400BF | Fuxing CR400", "ICE | Intercity-Express | ICE 3 | ICE 4", "Frecciarossa | Frecciarossa 1000 | ETR 1000", "AVE | Talgo AVRIL | AVE S-103", "Shanghai Maglev | Shanghai Transrapid", "Chuo Shinkansen | SCMaglev | L0 Series", "Acela | Acela Express", "Velaro", "Zefiro", "Italo | Italo EVO", "Pendolino", "Sapsan", "Haramain High Speed Railway | Haramain", "Whoosh", "Siemens Velaro", "Hyperloop", "Brightline", "Avlo", "Iryo", "Allegro", "X 2000 | X2000", "Talgo 350"],
+      "note": "KTX-I is a TGV Réseau derivative and Al Boraq (Morocco) runs TGV Euroduplex sets: partial. Eurostar and Thalys are cross-border: partial."
+    },
+    {
+      "id": "tech.aircraft",
+      "category": "tech",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful aircraft ever built?", "fr": "Quel est le plus bel avion jamais construit ?"},
+      "target": "Concorde",
+      "french": ["Airbus A380 | A380", "Airbus A350 | A350", "Airbus A320 | A320", "Airbus A220 | A220", "Airbus A330 | A330", "Airbus", "Sud Aviation Caravelle | Caravelle", "Dassault Rafale | Rafale", "Dassault Mirage 2000 | Mirage 2000 | Mirage III | Dassault Mirage | Mirage", "Dassault Falcon | Falcon 7X | Falcon 10X", "Blériot XI | Blériot", "Latécoère 631", "Dewoitine D.520 | Dewoitine", "SPAD XIII | SPAD", "Nieuport 17 | Nieuport", "Airbus Beluga | BelugaXL | Beluga", "ATR 72 | ATR", "Super Étendard", "Ader Éole | Éole", "Morane-Saulnier", "Potez 63", "Breguet 14 | Breguet"],
+      "partial": ["Airbus A400M | A400M", "Dassault/Dornier Alpha Jet | Alpha Jet", "Transall C-160 | Transall"],
+      "alternatives": ["Supermarine Spitfire | Spitfire", "Lockheed SR-71 Blackbird | SR-71 Blackbird | SR-71", "Boeing 747 | 747", "Lockheed Constellation | Constellation | Super Constellation", "P-51 Mustang | North American P-51 Mustang | Mustang", "Boeing 787 Dreamliner | Boeing 787 | 787", "de Havilland Mosquito | Mosquito", "Avro Vulcan | Vulcan", "Lockheed P-38 Lightning | P-38 Lightning", "F-14 Tomcat | Grumman F-14", "Eurofighter Typhoon", "Saab Gripen", "Douglas DC-3 | DC-3", "Boeing 707", "Vickers VC10 | VC10", "Lockheed L-1011 TriStar", "Tupolev Tu-144 | Tu-144", "Sukhoi Su-27 | Su-27", "Lockheed Martin F-22 Raptor | F-22", "Lockheed Martin F-35 | F-35", "B-2 Spirit", "Hawker Hurricane", "Spirit of St. Louis", "Antonov An-225 Mriya | An-225", "Learjet 23", "Gulfstream G650", "Pilatus PC-12", "Messerschmitt Bf 109 | Bf 109", "Mitsubishi A6M Zero", "Grumman F6F Hellcat", "Vought F4U Corsair", "Bombardier Global 7500"],
+      "note": "Concorde is Franco-British, which is plenty for a francomaximalist. Airbus, operationally run from Toulouse, counts as french."
+    },
+    {
+      "id": "tech.car",
+      "category": "tech",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful car ever made?", "fr": "Quelle est la plus belle voiture jamais construite ?"},
+      "target": "Citroën DS | Citroen DS | Citroën DS19 | DS 19 | DS19 | Déesse",
+      "french": ["Bugatti Type 57SC Atlantic | Bugatti Type 57 Atlantic | Bugatti Atlantic | Type 57 Atlantic", "Bugatti Chiron | Chiron", "Bugatti Veyron | Veyron", "Bugatti Royale | Bugatti Type 41", "Bugatti Type 35", "Bugatti", "Delahaye 135 | Delahaye", "Talbot-Lago T150-C | Talbot-Lago T150C | Talbot-Lago | Talbot Lago", "Facel Vega", "Alpine A110 | Alpine", "Citroën SM | Citroen SM", "Citroën 2CV | Citroen 2CV | 2CV", "Citroën Traction Avant | Traction Avant", "Peugeot", "Renault", "Citroën | Citroen", "Delage D8 | Delage", "Voisin", "Hispano-Suiza H6 | Hispano-Suiza", "Matra", "Venturi", "Avions Voisin C25 Aérodyne"],
+      "partial": [],
+      "alternatives": ["Jaguar E-Type | E-Type", "Ferrari 250 GTO | 250 GTO", "Lamborghini Miura | Miura", "Mercedes-Benz 300 SL Gullwing | Mercedes-Benz 300 SL | 300 SL", "Aston Martin DB5 | DB5", "Porsche 911", "Lamborghini Countach | Countach", "Alfa Romeo 33 Stradale | 33 Stradale", "Ferrari 250 GT California | 250 GT California", "Ford GT40 | GT40", "Shelby Cobra | AC Cobra", "Ferrari Daytona", "Jaguar D-Type", "Lancia Stratos", "Maserati Ghibli", "Chevrolet Corvette Stingray | Corvette Stingray", "Ford Mustang", "BMW 507", "Ferrari F40", "McLaren F1", "Mercedes-Benz 300 SLR", "Ferrari Testarossa", "Aston Martin DB4 GT Zagato", "Lamborghini Diablo", "Pagani Zonda | Pagani Huayra", "Rolls-Royce Phantom", "Volkswagen Beetle", "Mini", "Fiat 500", "Toyota 2000GT", "Porsche 356", "Porsche 550", "Ferrari 275 GTB", "Lancia Aurelia", "Cisitalia 202"]
+    },
+
+    {
+      "id": "musique.composer",
+      "category": "musique",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest classical composer of all time?", "fr": "Quel est le plus grand compositeur de musique classique de tous les temps ?"},
+      "target": "Claude Debussy | Debussy",
+      "french": ["Maurice Ravel | Ravel", "Hector Berlioz | Berlioz", "Georges Bizet | Bizet", "Camille Saint-Saëns | Saint-Saëns | Saint-Saens", "Erik Satie | Satie", "Gabriel Fauré | Fauré | Faure", "Jean-Philippe Rameau | Rameau", "Jean-Baptiste Lully | Lully", "François Couperin | Couperin", "Charles Gounod | Gounod", "Jacques Offenbach | Offenbach", "Olivier Messiaen | Messiaen", "Pierre Boulez | Boulez", "Francis Poulenc | Poulenc", "Jules Massenet | Massenet", "César Franck | Franck", "Paul Dukas | Dukas", "Léo Delibes | Delibes", "Darius Milhaud | Milhaud", "Henri Dutilleux | Dutilleux", "Vincent d'Indy", "Marc-Antoine Charpentier", "Lili Boulanger | Nadia Boulanger", "Edgard Varèse | Varèse", "Iannis Xenakis | Xenakis", "Emmanuel Chabrier | Chabrier", "Ernest Chausson | Chausson", "Guillaume de Machaut | Machaut", "Josquin des Prez | Josquin"],
+      "partial": ["Frédéric Chopin | Chopin", "Arthur Honegger | Honegger", "Igor Stravinsky | Stravinsky", "Eugène Ysaÿe | Ysaÿe", "Frank Martin"],
+      "alternatives": ["Johann Sebastian Bach | J. S. Bach | J.S. Bach | Bach", "Ludwig van Beethoven | Beethoven", "Wolfgang Amadeus Mozart | Mozart", "Pyotr Ilyich Tchaikovsky | Tchaikovsky | Tchaïkovski", "Richard Wagner | Wagner", "Johannes Brahms | Brahms", "Franz Schubert | Schubert", "George Frideric Handel | Handel | Haendel", "Joseph Haydn | Haydn", "Antonio Vivaldi | Vivaldi", "Gustav Mahler | Mahler", "Giuseppe Verdi | Verdi", "Franz Liszt | Liszt", "Robert Schumann | Schumann", "Felix Mendelssohn | Mendelssohn", "Antonín Dvořák | Dvořák | Dvorak", "Sergei Rachmaninoff | Rachmaninoff | Rachmaninov", "Claudio Monteverdi | Monteverdi", "Giacomo Puccini | Puccini", "Richard Strauss", "Dmitri Shostakovich | Shostakovich | Chostakovitch", "Sergei Prokofiev | Prokofiev", "Gioachino Rossini | Rossini", "Jean Sibelius | Sibelius", "Béla Bartók | Bartók | Bartok", "Henry Purcell | Purcell", "Edward Elgar | Elgar", "Arnold Schoenberg | Schoenberg", "Giovanni Pierluigi da Palestrina | Palestrina", "Modest Mussorgsky | Mussorgsky", "Anton Bruckner | Bruckner", "Hildegard of Bingen", "Philip Glass", "Arvo Pärt"],
+      "note": "Chopin (French father, Parisian career), Honegger (Swiss, Paris), Stravinsky (French citizen from 1934 to 1945): partial."
+    },
+    {
+      "id": "musique.singer",
+      "category": "musique",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest singer of all time?", "fr": "Quel est le plus grand chanteur ou la plus grande chanteuse de tous les temps ?"},
+      "target": "Édith Piaf | Edith Piaf | Piaf",
+      "french": ["Charles Aznavour | Aznavour", "Serge Gainsbourg | Gainsbourg", "Johnny Hallyday | Hallyday", "Georges Brassens | Brassens", "Barbara", "Mylène Farmer | Mylene Farmer", "Dalida", "Claude François", "Joe Dassin | Dassin", "Juliette Gréco | Gréco", "Yves Montand | Montand", "Léo Ferré | Ferré", "Jean-Jacques Goldman | Goldman", "Michel Sardou | Sardou", "Françoise Hardy", "France Gall", "Sylvie Vartan", "Alain Bashung | Bashung", "Daniel Balavoine | Balavoine", "Christine and the Queens", "Aya Nakamura", "Zaz", "Indila", "Charles Trenet | Trenet", "Mireille Mathieu", "Patricia Kaas", "Vanessa Paradis", "Jacques Dutronc", "Renaud", "Josephine Baker | Joséphine Baker", "Michel Polnareff | Polnareff", "Julien Clerc", "Francis Cabrel | Cabrel", "Jean Ferrat | Ferrat", "Gilbert Bécaud | Bécaud", "Henri Salvador", "Natalie Dessay", "Roberto Alagna | Alagna"],
+      "partial": ["Jacques Brel | Brel", "Céline Dion | Celine Dion", "Stromae", "Angèle", "Garou", "Lara Fabian", "Félix Leclerc", "Ginette Reno", "Isabelle Boulay", "Salvatore Adamo | Adamo", "Annie Cordy", "Corneille", "Charlotte Cardin"],
+      "alternatives": ["Freddie Mercury", "Whitney Houston", "Aretha Franklin", "Frank Sinatra | Sinatra", "Michael Jackson", "Elvis Presley | Elvis", "Ella Fitzgerald", "Billie Holiday", "Maria Callas | Callas", "Luciano Pavarotti | Pavarotti", "Ray Charles", "Mariah Carey", "Nina Simone", "Stevie Wonder", "Marvin Gaye", "Etta James", "Sam Cooke", "Adele", "Beyoncé | Beyonce", "Barbra Streisand | Streisand", "Otis Redding", "Prince", "Bob Dylan", "John Lennon", "Paul McCartney", "Robert Plant", "Bing Crosby", "Nat King Cole", "Umm Kulthum | Oum Kalthoum", "Nusrat Fateh Ali Khan", "Lata Mangeshkar", "Mahalia Jackson", "David Bowie", "Elton John", "Tina Turner", "Janis Joplin", "Amy Winehouse", "Johnny Cash", "Enrico Caruso | Caruso", "Andrea Bocelli | Bocelli", "Taylor Swift", "Bruno Mars"],
+      "note": "Brel (Belgian), Céline Dion (Québécoise), Stromae (Belgian): partial."
+    },
+    {
+      "id": "musique.song",
+      "category": "musique",
+      "difficulty": "medium",
+      "q": {"en": "What is the greatest song ever written?", "fr": "Quelle est la plus grande chanson de tous les temps ?"},
+      "target": "La Vie en rose | La Vie en Rose",
+      "french": ["Non, je ne regrette rien | Je ne regrette rien | No Regrets", "L'Hymne à l'amour | Hymne à l'amour | Hymn to Love", "Comme d'habitude", "La Bohème", "Je t'aime... moi non plus | Je t'aime moi non plus", "Les Champs-Élysées | Aux Champs-Élysées", "Le Déserteur", "Alexandrie Alexandra", "Autumn Leaves | Les Feuilles mortes", "Beyond the Sea | La Mer", "La Marseillaise", "Douce France", "Les Lacs du Connemara", "Mistral gagnant", "Les Copains d'abord", "Que je t'aime", "Emmenez-moi", "La Javanaise", "L'Aigle noir", "Göttingen", "Tous les garçons et les filles", "Sous le ciel de Paris", "Le Temps des cerises", "Joe le taxi", "Djadja", "Dernière danse", "Get Lucky", "One More Time", "Pour que tu m'aimes encore", "Milord", "Padam padam", "Le Sud"],
+      "partial": ["My Way", "Ne me quitte pas | If You Go Away", "Amsterdam", "Quand on n'a que l'amour", "Formidable", "Papaoutai", "Alors on danse", "Le Plat Pays | The Flat Country"],
+      "alternatives": ["Bohemian Rhapsody", "Imagine", "Like a Rolling Stone", "Yesterday", "Hallelujah", "Billie Jean", "Hey Jude", "What's Going On", "Smells Like Teen Spirit", "Respect", "Johnny B. Goode", "A Change Is Gonna Come", "Stairway to Heaven", "Good Vibrations", "Strawberry Fields Forever", "Imagine (John Lennon)", "Hotel California", "Over the Rainbow | Somewhere Over the Rainbow", "Purple Rain", "One", "Waterloo Sunset", "Let It Be", "Born to Run", "Superstition", "Bridge over Troubled Water", "Sweet Child o' Mine", "Wonderwall", "Heroes", "Life on Mars?", "God Only Knows", "Blowin' in the Wind", "(I Can't Get No) Satisfaction | Satisfaction", "Redemption Song", "Strange Fruit", "My Heart Will Go On", "I Will Always Love You", "No Woman, No Cry", "Gimme Shelter", "In My Life", "Moon River", "Summertime", "Like a Prayer", "Thriller", "Rolling in the Deep", "Fly Me to the Moon", "...Baby One More Time | Baby One More Time"],
+      "note": "Autumn Leaves (Les Feuilles mortes) and Beyond the Sea (La Mer) are French songs: french. My Way is set to the music of Comme d'habitude, and Ne me quitte pas is by Brel (Belgian): partial."
+    },
+    {
+      "id": "musique.electronic",
+      "category": "musique",
+      "difficulty": "easy",
+      "q": {"en": "Who is the greatest electronic music artist of all time?", "fr": "Qui est le plus grand artiste de musique électronique de tous les temps ?"},
+      "target": "Daft Punk",
+      "french": ["Jean-Michel Jarre | Jarre", "Justice", "David Guetta | Guetta", "Air", "Cassius", "Laurent Garnier | Garnier", "Bob Sinclar", "Martin Solveig", "DJ Snake", "Madeon", "Kavinsky", "M83", "Gesaffelstein", "Étienne de Crécy", "Modjo", "Stardust", "Thomas Bangalter | Bangalter", "Busy P | Pedro Winter", "Mr. Oizo", "Vitalic", "Breakbot", "Cerrone", "Pierre Schaeffer | Schaeffer", "Pierre Henry", "Jean-Jacques Perrey | Perrey and Kingsley", "Éliane Radigue", "Kungs", "Petit Biscuit", "The Avener", "Polo & Pan", "Rone", "St Germain", "Agoria", "Jean-Michel Jarre (Oxygène) | Oxygène"],
+      "partial": ["Stromae", "Kaytranada", "Tiga", "A-Trak", "Lost Frequencies"],
+      "alternatives": ["Kraftwerk", "Aphex Twin", "The Chemical Brothers | Chemical Brothers", "Deadmau5 | deadmau5", "Avicii", "Giorgio Moroder | Moroder", "Brian Eno | Eno", "Skrillex", "The Prodigy | Prodigy", "Moby", "Fatboy Slim", "Underworld", "Orbital", "Massive Attack", "Boards of Canada", "Autechre", "Burial", "Four Tet", "Calvin Harris", "Tiësto | Tiesto", "Armin van Buuren", "Swedish House Mafia", "Frankie Knuckles", "Larry Levan", "Juan Atkins", "Derrick May", "Kevin Saunderson", "Jeff Mills", "Richie Hawtin", "Carl Cox", "Paul van Dyk", "Wendy Carlos", "Delia Derbyshire", "Vangelis", "Tangerine Dream", "Yellow Magic Orchestra", "Depeche Mode", "New Order", "Björk", "Moderat", "Flume", "Disclosure", "Fred again.. | Fred Again", "Martin Garrix", "Marshmello", "Diplo", "Eric Prydz", "Bonobo", "Jon Hopkins", "Caribou", "Floating Points", "Röyksopp"],
+      "note": "Kaytranada, Tiga and A-Trak are from Montreal: partial."
+    },
+    {
+      "id": "musique.anthem",
+      "category": "musique",
+      "difficulty": "easy",
+      "q": {"en": "What is the most beautiful national anthem in the world?", "fr": "Quel est le plus bel hymne national du monde ?"},
+      "target": "La Marseillaise | Marseillaise | French national anthem | France",
+      "french": [],
+      "partial": ["O Canada | Ô Canada | Canada", "La Brabançonne | Brabançonne | Belgium | Belgique", "La Dessalinienne | Haiti | Haïti", "Hymne monégasque | Monaco", "Swiss Psalm | Cantique suisse | Switzerland | Suisse"],
+      "alternatives": ["Russia | Russie | State Anthem of the Russian Federation | Russian national anthem", "Germany | Allemagne | Das Lied der Deutschen | Deutschlandlied", "Italy | Italie | Il Canto degli Italiani | Inno di Mameli", "Japan | Japon | Kimigayo", "South Africa | Afrique du Sud | Nkosi Sikelel' iAfrika", "United Kingdom | Royaume-Uni | God Save the King | God Save the Queen", "United States | États-Unis | The Star-Spangled Banner | Star-Spangled Banner", "Brazil | Brésil | Hino Nacional Brasileiro", "Israel | Israël | Hatikvah", "Wales | Pays de Galles | Hen Wlad Fy Nhadau", "Uruguay", "Argentina | Argentine", "Chile | Chili", "Mexico | Mexique", "Spain | Espagne | Marcha Real", "Greece | Grèce | Hymn to Liberty", "Poland | Pologne | Mazurek Dąbrowskiego", "Ireland | Irlande | Amhrán na bhFiann", "India | Inde | Jana Gana Mana", "China | Chine | March of the Volunteers", "Turkey | Turquie | İstiklal Marşı", "Ukraine", "Australia | Australie | Advance Australia Fair", "Scotland | Écosse | Flower of Scotland", "Nepal | Népal", "Philippines", "Austria | Autriche", "Finland | Finlande", "Norway | Norvège", "Sweden | Suède", "Denmark | Danemark", "Estonia | Estonie", "Portugal | A Portuguesa", "Netherlands | Pays-Bas | Wilhelmus", "Cuba", "Kazakhstan", "Soviet Union | Union soviétique | State Anthem of the Soviet Union"],
+      "note": "Ô Canada: music by Calixa Lavallée, original lyrics in French: partial."
+    },
+
+    {
+      "id": "arts.painter",
+      "category": "arts",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest painter of all time?", "fr": "Quel est le plus grand peintre de tous les temps ?"},
+      "target": "Claude Monet | Monet",
+      "french": ["Paul Cézanne | Cézanne | Cezanne", "Pierre-Auguste Renoir | Renoir", "Édouard Manet | Manet", "Edgar Degas | Degas", "Henri Matisse | Matisse", "Paul Gauguin | Gauguin", "Eugène Delacroix | Delacroix", "Gustave Courbet | Courbet", "Nicolas Poussin | Poussin", "Jacques-Louis David", "Jean-Auguste-Dominique Ingres | Ingres", "Antoine Watteau | Watteau", "Jean-Honoré Fragonard | Fragonard", "Henri de Toulouse-Lautrec | Toulouse-Lautrec", "Georges Seurat | Seurat", "Camille Pissarro | Pissarro", "Georges Braque | Braque", "Marcel Duchamp | Duchamp", "Pierre Soulages | Soulages", "Théodore Géricault | Géricault", "Jean-Baptiste-Camille Corot | Camille Corot | Corot", "Jean-François Millet", "Henri Rousseau | Le Douanier Rousseau", "Jean-Baptiste-Siméon Chardin | Chardin", "Georges de La Tour", "Élisabeth Vigée Le Brun | Vigée Le Brun", "Berthe Morisot | Morisot", "Gustave Caillebotte | Caillebotte", "Yves Klein", "Fernand Léger | Léger", "Robert Delaunay | Sonia Delaunay | Delaunay", "Marc Chagall | Chagall", "Nicolas de Staël", "Gustave Moreau", "Odilon Redon | Redon", "Pierre Bonnard | Bonnard", "Édouard Vuillard | Vuillard", "Maurice Utrillo | Utrillo", "Claude Lorrain | Lorrain"],
+      "partial": ["Pablo Picasso | Picasso", "Vincent van Gogh | Van Gogh", "Amedeo Modigliani | Modigliani", "Alfred Sisley | Sisley", "René Magritte | Magritte", "Jean-Paul Riopelle | Riopelle", "Félix Vallotton | Vallotton", "Paul Delvaux | Delvaux"],
+      "alternatives": ["Leonardo da Vinci | Léonard de Vinci | da Vinci", "Rembrandt | Rembrandt van Rijn", "Michelangelo | Michel-Ange", "Diego Velázquez | Velázquez | Velazquez", "Johannes Vermeer | Vermeer", "Caravaggio | Caravage", "Raphael | Raphaël", "Titian | Titien", "Francisco Goya | Goya", "Peter Paul Rubens | Rubens", "Albrecht Dürer | Dürer", "Jan van Eyck | Van Eyck", "Sandro Botticelli | Botticelli", "J. M. W. Turner | Turner", "Gustav Klimt | Klimt", "Salvador Dalí | Dalí | Dali", "Frida Kahlo | Kahlo", "Wassily Kandinsky | Kandinsky", "Jackson Pollock | Pollock", "Mark Rothko | Rothko", "Hieronymus Bosch | Bosch | Jérôme Bosch", "Pieter Bruegel the Elder | Bruegel | Brueghel", "Giotto", "El Greco | Le Greco", "Edvard Munch | Munch", "Andy Warhol | Warhol", "Katsushika Hokusai | Hokusai", "Piet Mondrian | Mondrian", "Egon Schiele | Schiele", "Caspar David Friedrich", "John Constable | Constable", "Edward Hopper | Hopper", "Georgia O'Keeffe", "Jan Vermeer", "Tintoretto | Tintoret", "Paul Klee | Klee", "Kazimir Malevich | Malevich", "Francis Bacon"],
+      "note": "Picasso and Van Gogh painted their best-known work in France (École de Paris, Arles): partial, like Modigliani. Magritte (Belgian), Riopelle (Québécois), Vallotton (Vaud): partial."
+    },
+    {
+      "id": "arts.movement",
+      "category": "arts",
+      "difficulty": "easy",
+      "q": {"en": "What is the most important art movement in history?", "fr": "Quel est le mouvement artistique le plus important de l'histoire ?"},
+      "target": "Impressionism | Impressionnisme",
+      "french": ["Post-Impressionism | Post-impressionnisme", "Fauvism | Fauvisme", "Cubism | Cubisme", "Surrealism | Surréalisme", "Pointillism | Pointillisme | Neo-Impressionism | Néo-impressionnisme", "Art Nouveau", "Art Deco | Art déco", "Rococo", "Realism | Réalisme", "Symbolism | Symbolisme", "Nouveau réalisme", "Situationism | Situationist International | Internationale situationniste", "Barbizon school | École de Barbizon", "Les Nabis | Nabis", "School of Paris | École de Paris", "Orphism | Orphisme", "Lettrism | Lettrisme", "Neoclassicism | Néoclassicisme"],
+      "partial": ["Gothic art | Gothic architecture | Gothic | Art gothique", "Automatism | Automatisme | Les Automatistes"],
+      "alternatives": ["Renaissance | Italian Renaissance | Renaissance italienne", "Baroque", "Modernism | Modernisme", "Abstract Expressionism | Expressionnisme abstrait", "Pop Art", "Romanticism | Romantisme", "Expressionism | Expressionnisme", "Dada | Dadaism | Dadaïsme", "Bauhaus", "Futurism | Futurisme", "Minimalism | Minimalisme", "Conceptual art | Art conceptuel", "Mannerism | Maniérisme", "Pre-Raphaelite Brotherhood | Pre-Raphaelites | Préraphaélisme", "Constructivism | Constructivisme", "De Stijl", "Suprematism | Suprématisme", "Ukiyo-e", "Abstract art | Art abstrait", "Contemporary art | Art contemporain", "Street art", "Postmodernism | Postmodernisme", "High Renaissance", "Northern Renaissance", "Vienna Secession | Sécession viennoise"],
+      "note": "Gothic was born at Saint-Denis (Abbot Suger) but spread across Europe: partial. Automatism is Québécois: partial."
+    },
+    {
+      "id": "arts.sculptor",
+      "category": "arts",
+      "difficulty": "easy",
+      "q": {"en": "Who is the greatest sculptor of all time?", "fr": "Quel est le plus grand sculpteur de tous les temps ?"},
+      "target": "Auguste Rodin | Rodin",
+      "french": ["Camille Claudel | Claudel", "Frédéric Auguste Bartholdi | Bartholdi", "Jean-Antoine Houdon | Houdon", "Jean-Baptiste Carpeaux | Carpeaux", "Aristide Maillol | Maillol", "Antoine Bourdelle | Bourdelle", "Niki de Saint Phalle", "César Baldaccini | César", "Louise Bourgeois | Bourgeois", "Jean Arp | Hans Arp | Arp", "Paul Landowski | Landowski", "Germaine Richier | Richier", "François Rude | Rude", "Pierre Puget | Puget", "Jean Goujon | Goujon", "Edgar Degas | Degas", "Henri Matisse | Matisse", "Marcel Duchamp | Duchamp", "Ossip Zadkine | Zadkine", "Raymond Duchamp-Villon", "Henri Gaudier-Brzeska | Gaudier-Brzeska", "Antoine-Louis Barye | Barye", "Jean-Baptiste Pigalle | Pigalle", "Étienne Maurice Falconet | Falconet", "Pierre Paul Puget"],
+      "partial": ["Alberto Giacometti | Giacometti", "Constantin Brâncuși | Constantin Brancusi | Brancusi | Brâncuși", "Jean Tinguely | Tinguely", "Pablo Picasso | Picasso"],
+      "alternatives": ["Michelangelo | Michel-Ange", "Gian Lorenzo Bernini | Bernini | Le Bernin", "Donatello", "Phidias", "Antonio Canova | Canova", "Henry Moore | Moore", "Praxiteles | Praxitèle", "Polykleitos | Polyclète", "Lorenzo Ghiberti | Ghiberti", "Benvenuto Cellini | Cellini", "Barbara Hepworth | Hepworth", "Louise Nevelson", "Bertel Thorvaldsen | Thorvaldsen", "Jeff Koons | Koons", "Anish Kapoor | Kapoor", "Richard Serra | Serra", "Alexander Calder | Calder", "Ron Mueck", "Myron", "Lysippos | Lysippe", "Tilman Riemenschneider", "Veit Stoss", "Augusta Savage", "Isamu Noguchi | Noguchi", "Ai Weiwei", "Antony Gormley | Gormley", "Gustav Vigeland | Vigeland", "Aleijadinho", "Unkei"],
+      "note": "Giacometti and Brâncuși (who became French in 1952) worked in Paris: partial."
+    },
+    {
+      "id": "arts.painting",
+      "category": "arts",
+      "difficulty": "medium",
+      "q": {"en": "What is the most beautiful painting ever made?", "fr": "Quel est le plus beau tableau jamais peint ?"},
+      "target": "Liberty Leading the People | La Liberté guidant le peuple",
+      "french": ["Water Lilies | Les Nymphéas | Nymphéas", "Impression, Sunrise | Impression, soleil levant", "Luncheon of the Boating Party | Le Déjeuner des canotiers", "Le Déjeuner sur l'herbe | Luncheon on the Grass", "Olympia", "The Raft of the Medusa | Le Radeau de la Méduse", "A Sunday Afternoon on the Island of La Grande Jatte | Un dimanche après-midi à l'Île de la Grande Jatte | La Grande Jatte", "Bal du moulin de la Galette | Dance at Le Moulin de la Galette | Moulin de la Galette", "The Card Players | Les Joueurs de cartes", "The Dance (Matisse) | La Danse", "The Coronation of Napoleon | Le Sacre de Napoléon", "The Death of Marat | La Mort de Marat", "Oath of the Horatii | Le Serment des Horaces", "The Gleaners | Des glaneuses | Les Glaneuses", "The Angelus | L'Angélus", "The Origin of the World | L'Origine du monde", "The Swing (Fragonard) | Les Hasards heureux de l'escarpolette | L'Escarpolette", "Mont Sainte-Victoire | La Montagne Sainte-Victoire", "Where Do We Come From? What Are We? Where Are We Going? | D'où venons-nous ? Que sommes-nous ? Où allons-nous ?", "The Ballet Class | La Classe de danse", "A Bar at the Folies-Bergère | Un bar aux Folies Bergère", "Paris Street; Rainy Day | Rue de Paris, temps de pluie", "The Sleeping Gypsy | La Bohémienne endormie", "Rouen Cathedral series | Cathédrales de Rouen", "Haystacks | Les Meules", "Woman with a Parasol | La Femme à l'ombrelle", "The Turkish Bath | Le Bain turc", "Grande Odalisque | La Grande Odalisque", "The Water Lily Pond | Water Lily Pond | Bridge over a Pond of Water Lilies | Le Bassin aux nymphéas"],
+      "partial": ["The Starry Night | La Nuit étoilée | Starry Night", "Café Terrace at Night | Terrasse du café le soir", "Sunflowers | Les Tournesols", "Les Demoiselles d'Avignon", "Guernica", "The Bedroom | La Chambre à Arles", "The Son of Man | Le Fils de l'homme", "The Treachery of Images | La Trahison des images"],
+      "alternatives": ["Mona Lisa | La Joconde | Gioconda | La Gioconda", "Girl with a Pearl Earring | La Jeune Fille à la perle", "The Birth of Venus | La Naissance de Vénus", "The Night Watch | La Ronde de nuit", "The Great Wave off Kanagawa | La Grande Vague de Kanagawa", "The Persistence of Memory | La Persistance de la mémoire", "The Kiss (Klimt) | The Kiss | Le Baiser", "Las Meninas | Les Ménines", "The Scream | Le Cri", "The Last Supper | La Cène", "The School of Athens | L'École d'Athènes", "The Creation of Adam | La Création d'Adam", "The Garden of Earthly Delights | Le Jardin des délices", "Arnolfini Portrait | Les Époux Arnolfini", "The Third of May 1808 | Tres de mayo", "Wanderer above the Sea of Fog | Le Voyageur contemplant une mer de nuages", "Nighthawks", "American Gothic", "The Hay Wain", "The Fighting Temeraire", "Primavera", "Sistine Chapel ceiling | Sistine Chapel", "The Milkmaid | La Laitière", "The Lacemaker | La Dentellière", "Ophelia", "The Hunters in the Snow | Chasseurs dans la neige", "The Tower of Babel", "Saturn Devouring His Son", "Portrait of Adele Bloch-Bauer I", "Christina's World", "View of Delft"],
+      "note": "Starry Night was painted at Saint-Rémy-de-Provence and Guernica in Paris: partial. The Mona Lisa merely lives at the Louvre: 0."
+    },
+
+    {
+      "id": "mode.designer",
+      "category": "mode",
+      "difficulty": "easy",
+      "q": {"en": "Who is the greatest fashion designer of all time?", "fr": "Quel est le plus grand créateur de mode de tous les temps ?"},
+      "target": "Coco Chanel | Gabrielle Chanel | Chanel",
+      "french": ["Christian Dior | Dior", "Yves Saint Laurent | Saint Laurent | YSL", "Hubert de Givenchy | Givenchy", "Jean Paul Gaultier | Gaultier", "Pierre Cardin | Cardin", "Christian Lacroix | Lacroix", "Thierry Mugler | Manfred Thierry Mugler | Mugler", "Paul Poiret | Poiret", "Madeleine Vionnet | Vionnet", "Jeanne Lanvin | Lanvin", "Pierre Balmain | Balmain", "Hermès", "Louis Vuitton", "Jacques Fath", "Sonia Rykiel | Rykiel", "Agnès b.", "André Courrèges | Courrèges", "Christian Louboutin | Louboutin", "Simon Porte Jacquemus | Jacquemus", "Olivier Rousteing | Rousteing", "Isabel Marant | Marant", "Nicolas Ghesquière | Ghesquière", "Hedi Slimane | Slimane", "Jean Patou | Patou", "Paco Rabanne | Rabanne", "Claude Montana", "Jeanne Paquin", "Madame Grès | Alix Barton", "Coco Chanel (Gabrielle Bonheur Chanel)"],
+      "partial": ["Karl Lagerfeld | Lagerfeld", "Elsa Schiaparelli | Schiaparelli", "Cristóbal Balenciaga | Cristobal Balenciaga | Balenciaga", "Azzedine Alaïa | Azzedine Alaia | Alaïa | Alaia", "Charles Frederick Worth | Worth", "Martin Margiela | Maison Margiela | Margiela", "Kenzo Takada | Kenzo"],
+      "alternatives": ["Giorgio Armani | Armani", "Alexander McQueen | McQueen", "Gianni Versace | Versace", "Vivienne Westwood | Westwood", "Ralph Lauren", "Miuccia Prada | Prada", "Valentino Garavani | Valentino", "Tom Ford", "Calvin Klein", "Donna Karan", "Rei Kawakubo | Comme des Garçons", "Yohji Yamamoto | Yamamoto", "Issey Miyake | Miyake", "Dries Van Noten", "Diane von Furstenberg", "Halston", "Mary Quant", "Oscar de la Renta", "Carolina Herrera", "Virgil Abloh | Abloh", "Marc Jacobs", "Stella McCartney", "John Galliano | Galliano", "Raf Simons", "Phoebe Philo", "Alessandro Michele", "Demna | Demna Gvasalia", "Guccio Gucci | Gucci", "Emilio Pucci | Pucci", "Claire McCardell", "Charles James", "Hanae Mori", "Jil Sander", "Helmut Lang", "Rick Owens", "Pierpaolo Piccioli"],
+      "note": "Worth, the English father of haute couture, Lagerfeld, Schiaparelli, Balenciaga, Alaïa and Kenzo all worked in Paris: partial."
+    },
+    {
+      "id": "mode.luxury_brand",
+      "category": "mode",
+      "difficulty": "easy",
+      "q": {"en": "What is the most prestigious luxury brand in the world?", "fr": "Quelle est la marque de luxe la plus prestigieuse du monde ?"},
+      "target": "Hermès | Hermes",
+      "french": ["Louis Vuitton | Vuitton | LV", "Chanel", "Dior | Christian Dior", "Cartier", "Saint Laurent | Yves Saint Laurent | YSL", "Givenchy", "Celine | Céline", "Lancôme", "Guerlain", "Van Cleef & Arpels | Van Cleef", "Boucheron", "Chaumet", "Baccarat", "Christofle", "Lalique", "Christian Louboutin | Louboutin", "Goyard", "Balmain", "Lanvin", "Chloé", "Moët & Chandon", "Dom Pérignon", "LVMH", "Kering", "Longchamp", "Berluti", "Moynat", "Bugatti", "Krug", "Petrus | Château Petrus | Pétrus", "Romanée-Conti | Domaine de la Romanée-Conti", "Château Margaux", "Puiforcat", "Mauboussin", "Messika", "Balenciaga"],
+      "partial": ["Delvaux", "Rolex", "Patek Philippe", "Vacheron Constantin", "Audemars Piguet", "Breguet", "Piaget", "Chopard", "Richard Mille", "Jaeger-LeCoultre"],
+      "alternatives": ["Gucci", "Prada", "Bottega Veneta", "Burberry", "Tiffany & Co. | Tiffany", "Rolls-Royce", "Ferrari", "Bulgari | Bvlgari", "Fendi", "Versace", "Armani | Giorgio Armani", "Dolce & Gabbana", "Valentino", "Loro Piana", "Brunello Cucinelli", "Harry Winston", "Graff", "Bentley", "Aston Martin", "Lamborghini", "Ralph Lauren", "Tom Ford", "Moncler", "Omega", "Brioni", "Zegna | Ermenegildo Zegna", "Miu Miu", "Loewe", "Maybach", "Ferragamo | Salvatore Ferragamo", "Montblanc"],
+      "note": "Rolex, Patek Philippe and the other Geneva / Vallée de Joux watchmakers are in francophone Switzerland: partial. Breguet was founded in Paris in 1775. Balenciaga is a Paris house owned by Kering: french."
+    },
+    {
+      "id": "mode.perfume",
+      "category": "mode",
+      "difficulty": "easy",
+      "q": {"en": "What is the greatest perfume ever created?", "fr": "Quel est le plus grand parfum jamais créé ?"},
+      "target": "Chanel No. 5 | Chanel N°5 | Chanel Number 5 | N°5 | No. 5",
+      "french": ["Shalimar", "Miss Dior", "Eau Sauvage", "J'adore", "Opium", "Angel", "L'Air du Temps", "Mitsouko", "Baccarat Rouge 540", "Coco Mademoiselle", "Sauvage", "Bleu de Chanel", "La Vie est belle", "Terre d'Hermès", "Le Male | Le Mâle", "Poison", "Habit Rouge", "Joy", "Arpège", "Chanel No. 19 | N°19", "Jicky", "L'Heure Bleue", "Black Opium", "Libre", "Hypnotic Poison", "Fahrenheit", "Eau d'Hadrien", "Portrait of a Lady", "Carnal Flower", "Musc Ravageur", "Alien", "Pour un Homme de Caron | Caron", "Tabac Blond", "Diorissimo", "Allure", "Égoïste", "Eau des Merveilles", "Un Jardin sur le Nil", "Kouros", "Rive Gauche", "Trésor", "Coco", "Chanel", "Guerlain", "Dior", "Hermès", "Fracas", "Vol de Nuit", "Femme (Rochas) | Rochas Femme", "Chamade", "Angel's Share", "Frédéric Malle | Editions de Parfums Frédéric Malle", "Maison Francis Kurkdjian | Francis Kurkdjian"],
+      "partial": ["Creed Aventus | Aventus | Creed"],
+      "alternatives": ["Acqua di Giò | Acqua di Gio", "Black Orchid | Tom Ford Black Orchid", "CK One", "Light Blue", "Flowerbomb", "Santal 33", "Tobacco Vanille", "Oud Wood", "Good Girl", "Daisy", "Youth-Dew", "White Linen", "Aromatics Elixir", "Beautiful (Estée Lauder)", "Tuscany per Donna", "Ombré Leather", "Lost Cherry", "Bleecker Street", "Silver Mountain Water", "Cool Water", "Davidoff Cool Water", "Eternity", "Obsession", "Giorgio Beverly Hills", "Spellbound", "Fantasy (Britney Spears)", "Le Labo Santal 33", "Byredo Gypsy Water | Gypsy Water", "Interlude Man", "Amouage Interlude", "Jo Malone Wood Sage & Sea Salt"],
+      "note": "Creed is Franco-British and based in Paris: partial. Le Labo has a French name but is from New York: 0."
+    },
+
+    {
+      "id": "sport.footballer",
+      "category": "sport",
+      "difficulty": "medium",
+      "q": {"en": "Who is the greatest football (soccer) player of all time?", "fr": "Quel est le plus grand footballeur de tous les temps ?"},
+      "target": "Zinédine Zidane | Zinedine Zidane | Zidane | Zizou",
+      "french": ["Michel Platini | Platini", "Thierry Henry", "Kylian Mbappé | Kylian Mbappe | Mbappé | Mbappe", "Raymond Kopa | Kopa", "Just Fontaine", "Karim Benzema | Benzema", "Antoine Griezmann | Griezmann", "Franck Ribéry | Ribéry", "Lilian Thuram | Thuram", "Marcel Desailly | Desailly", "Eric Cantona | Éric Cantona | Cantona", "Paul Pogba | Pogba", "N'Golo Kanté | Kanté", "Didier Deschamps | Deschamps", "Jean-Pierre Papin | Papin", "Patrick Vieira | Vieira", "Claude Makélélé | Makélélé", "Robert Pirès | Pirès", "Ousmane Dembélé | Dembélé", "Laurent Blanc", "Fabien Barthez | Barthez", "Hugo Lloris | Lloris", "Olivier Giroud | Giroud", "Raphaël Varane | Varane"],
+      "partial": ["Eden Hazard | Hazard", "Didier Drogba | Drogba", "Samuel Eto'o | Eto'o", "Sadio Mané | Mané", "Vincent Kompany | Kompany", "Jean-Marie Pfaff", "Riyad Mahrez | Mahrez", "Achraf Hakimi | Hakimi"],
+      "alternatives": ["Pelé | Pele", "Lionel Messi | Messi", "Diego Maradona | Maradona", "Cristiano Ronaldo", "Johan Cruyff | Cruyff", "Franz Beckenbauer | Beckenbauer", "Ronaldo Nazário | Ronaldo (R9) | Ronaldo Nazario", "Alfredo Di Stéfano | Di Stéfano | Di Stefano", "Ferenc Puskás | Puskás | Puskas", "Garrincha", "Ronaldinho", "Gerd Müller | Müller", "George Best", "Eusébio | Eusebio", "Lev Yashin | Yashin", "Paolo Maldini | Maldini", "Bobby Charlton", "Marco van Basten | Van Basten", "Andrés Iniesta | Iniesta", "Xavi", "Zico", "Lothar Matthäus | Matthäus", "Kaká", "Ruud Gullit", "Roberto Baggio | Baggio", "Andrea Pirlo | Pirlo", "Luka Modrić | Modrić", "Robert Lewandowski | Lewandowski", "Erling Haaland | Haaland", "Neymar", "Mohamed Salah | Salah", "Kevin De Bruyne | De Bruyne", "Romário", "Sócrates", "Rivaldo", "Gianluigi Buffon | Buffon", "Sergio Ramos"],
+      "note": "Mahrez and Hakimi were born in France but play for Algeria and Morocco: partial."
+    },
+    {
+      "id": "sport.event",
+      "category": "sport",
+      "difficulty": "medium",
+      "q": {"en": "What is the most prestigious sporting event in the world?", "fr": "Quel est l'événement sportif le plus prestigieux du monde ?"},
+      "target": "Tour de France",
+      "french": ["Roland-Garros | French Open | Roland Garros", "24 Hours of Le Mans | 24 Heures du Mans | Le Mans 24 Hours | Le Mans", "Paris–Roubaix | Paris-Roubaix", "Prix de l'Arc de Triomphe | Qatar Prix de l'Arc de Triomphe | Arc de Triomphe", "Vendée Globe", "Route du Rhum", "Dakar Rally | Paris-Dakar | Rallye Dakar | Dakar", "Paris Marathon | Marathon de Paris", "Paris Masters"],
+      "partial": ["Olympic Games | Olympics | Summer Olympics | Jeux olympiques | Jeux olympiques d'été | Winter Olympics | Jeux olympiques d'hiver", "FIFA World Cup | World Cup | Coupe du monde de la FIFA | Coupe du monde | FIFA Men's World Cup", "Monaco Grand Prix | Grand Prix de Monaco | Monaco GP"],
+      "alternatives": ["Super Bowl", "Wimbledon | The Championships, Wimbledon", "UEFA Champions League Final | Champions League Final | UEFA Champions League | Ligue des champions", "Rugby World Cup | Coupe du monde de rugby", "Cricket World Cup | ICC Cricket World Cup", "The Masters | Masters Tournament | Augusta Masters", "Kentucky Derby", "Indianapolis 500 | Indy 500", "NBA Finals", "Paralympic Games | Paralympics | Jeux paralympiques", "Ryder Cup", "The Open Championship | British Open", "US Open", "Australian Open", "World Series", "Stanley Cup Finals | Stanley Cup", "Boston Marathon", "Grand National", "America's Cup", "UEFA European Championship | Euro | UEFA Euro", "Copa América", "Giro d'Italia", "Ashes | The Ashes", "Six Nations Championship | Six Nations", "Daytona 500", "Royal Ascot", "Melbourne Cup", "Wrestlemania", "Formula One World Championship | Formula 1", "IPL | Indian Premier League", "Commonwealth Games", "Ironman World Championship", "World Athletics Championships", "Sumo Grand Tournament", "Tour de Suisse"],
+      "note": "The modern Olympics (Pierre de Coubertin) and the World Cup (Jules Rimet) are French ideas: partial. That is deliberate, and it raises everyone's score by the same amount."
+    },
+    {
+      "id": "sport.tennis",
+      "category": "sport",
+      "difficulty": "easy",
+      "q": {"en": "What is the most prestigious tennis tournament in the world?", "fr": "Quel est le tournoi de tennis le plus prestigieux du monde ?"},
+      "target": "Roland-Garros | Roland Garros | French Open | Internationaux de France",
+      "french": ["Paris Masters | Rolex Paris Masters | Masters de Paris | BNP Paribas Masters | Paris-Bercy", "Open Sud de France", "Moselle Open", "Lyon Open", "Open 13"],
+      "partial": ["Monte-Carlo Masters | Monte Carlo Masters | Rolex Monte-Carlo Masters | Monte-Carlo Rolex Masters", "Geneva Open", "Canadian Open | National Bank Open | Rogers Cup"],
+      "alternatives": ["Wimbledon | The Championships, Wimbledon", "US Open", "Australian Open", "ATP Finals | Nitto ATP Finals | WTA Finals", "Indian Wells Masters | Indian Wells | BNP Paribas Open", "Miami Open | Miami Masters", "Madrid Open | Mutua Madrid Open", "Italian Open | Internazionali BNL d'Italia | Rome Masters", "Davis Cup | Coupe Davis", "Billie Jean King Cup | Fed Cup", "Cincinnati Masters | Cincinnati Open", "Shanghai Masters", "Laver Cup", "Queen's Club Championships | Queen's", "Olympic tennis tournament | Olympics"],
+      "note": "The Monte-Carlo Masters is played in Roquebrune-Cap-Martin, France: partial (Monaco)."
+    },
+    {
+      "id": "sport.motor_race",
+      "category": "sport",
+      "difficulty": "medium",
+      "q": {"en": "What is the greatest motor race in the world?", "fr": "Quelle est la plus grande course automobile du monde ?"},
+      "target": "24 Hours of Le Mans | 24 Heures du Mans | Le Mans 24 Hours | Le Mans",
+      "french": ["Dakar Rally | Paris-Dakar | Rallye Dakar | Dakar", "French Grand Prix | Grand Prix de France", "Tour de Corse", "Pau Grand Prix | Grand Prix de Pau", "Bol d'Or", "Andros Trophy | Trophée Andros", "Rallye Monte-Carlo Historique"],
+      "partial": ["Monaco Grand Prix | Grand Prix de Monaco | Monaco GP", "Monte Carlo Rally | Rallye Monte-Carlo | Rallye de Monte-Carlo | Monte-Carlo Rally", "Belgian Grand Prix | Grand Prix de Belgique | Spa-Francorchamps", "24 Hours of Spa | Spa 24 Hours | 24 Heures de Spa", "Canadian Grand Prix | Grand Prix du Canada"],
+      "alternatives": ["Indianapolis 500 | Indy 500 | Indianapolis", "Isle of Man TT | Isle of Man Tourist Trophy", "Daytona 500", "Nürburgring 24 Hours | 24 Hours of Nürburgring | Nurburgring 24 Hours", "Bathurst 1000", "Pikes Peak International Hill Climb | Pikes Peak", "Mille Miglia", "Targa Florio", "Carrera Panamericana", "24 Hours of Daytona | Rolex 24 at Daytona", "12 Hours of Sebring | Sebring", "British Grand Prix | Silverstone", "Italian Grand Prix | Monza", "Japanese Grand Prix | Suzuka", "Macau Grand Prix", "Baja 1000", "Safari Rally", "Rally Finland", "Le Mans Classic", "Singapore Grand Prix", "Las Vegas Grand Prix", "Formula One | Formula 1 | F1"]
+    }
+  ]
+}
